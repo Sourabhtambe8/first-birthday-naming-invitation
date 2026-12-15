@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { INVITATION_DATA } from '../data/invitationData';
+import { useLanguage } from '../i18n/LanguageProvider';
 import {
   GoldenLotusDivider,
   SoftCloudLayer,
@@ -12,6 +13,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export const StoryScene: React.FC = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const { t, language } = useLanguage();
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -79,12 +81,12 @@ export const StoryScene: React.FC = () => {
       <div className="relative z-10 mx-auto max-w-6xl">
         {/* Section Header */}
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-block rounded-full border border-[#0F3D8A]/25 bg-white px-4 py-1 font-en-display text-[11px] uppercase tracking-[0.22em] text-[#0F3D8A] shadow-sm">
-            Chapter I &nbsp;•&nbsp; Her First Year
+          <span className="inline-block rounded-full border border-[#0F3D8A]/25 bg-white px-4 py-1 font-en-display text-[11px] uppercase tracking-[0.18em] text-[#0F3D8A] shadow-sm">
+            {t.story.eyebrow}
           </span>
 
           <h2 className="mt-5 font-mr-serif text-2xl sm:text-4xl font-bold leading-relaxed text-[#082356]">
-            {INVITATION_DATA.storyLine}
+            {t.story.heading}
           </h2>
           <GoldenLotusDivider className="mt-4" />
         </div>
@@ -99,17 +101,17 @@ export const StoryScene: React.FC = () => {
                 <div className="aspect-[3/4] w-full overflow-hidden rounded-[20px]">
                   <img
                     src={INVITATION_DATA.assets.babyCake10m}
-                    alt="दहाव्या महिन्याच्या केकसोबत चिमुकली"
+                    alt={t.story.photo1Alt}
                     loading="lazy"
                     className="h-full w-full object-cover object-[50%_26%] transition-transform duration-700 hover:scale-[1.03]"
                   />
                 </div>
                 <div className="px-3 pt-3 pb-2 text-center">
                   <p className="font-mr-serif text-sm font-semibold text-[#0F3D8A]">
-                    दहाव्या महिन्याचा गोड उत्सव
+                    {t.story.photo1Title}
                   </p>
                   <p className="font-en-editorial italic text-xs text-[#2568CC]">
-                    Sweet Ten-Month Milestone
+                    {t.story.photo1Subtitle}
                   </p>
                 </div>
               </div>
@@ -122,17 +124,17 @@ export const StoryScene: React.FC = () => {
                 <div className="aspect-[3/4] w-full overflow-hidden rounded-t-[132px] rounded-b-[20px]">
                   <img
                     src={INVITATION_DATA.assets.babyCrawling}
-                    alt="गोड हसणारी चिमुकली"
+                    alt={t.story.photo2Alt}
                     loading="lazy"
                     className="h-full w-full object-cover object-[52%_36%] scale-[1.08] transition-transform duration-700 hover:scale-[1.11]"
                   />
                 </div>
                 <div className="px-3 pt-3 pb-2 text-center">
                   <p className="font-mr-serif text-sm font-semibold text-[#0F3D8A]">
-                    आनंदाचा पहिला प्रवास
+                    {t.story.photo2Title}
                   </p>
                   <p className="font-en-editorial italic text-xs text-[#2568CC]">
-                    Pure Smiles & Little Footsteps
+                    {t.story.photo2Subtitle}
                   </p>
                 </div>
               </div>
@@ -142,12 +144,16 @@ export const StoryScene: React.FC = () => {
 
           {/* Right: Poetic Line-by-Line Storytelling */}
           <div className="story-lines-wrap lg:col-span-5 flex flex-col justify-center space-y-5 rounded-3xl border border-[#0F3D8A]/18 bg-white/95 p-7 sm:p-10 shadow-[0_24px_55px_-15px_rgba(8,35,86,0.16)] backdrop-blur-md">
-            <div className="font-en-script text-3xl sm:text-4xl text-[#1752B5]">
-              A Lifetime of Love
+            <div
+              className={`text-2xl sm:text-4xl text-[#1752B5] ${
+                language === 'en' ? 'font-en-script' : 'font-mr-serif font-bold'
+              }`}
+            >
+              {t.story.cardScript}
             </div>
 
             <div className="space-y-3 border-l-2 border-[#0F3D8A]/50 pl-5">
-              {INVITATION_DATA.storyLinesPoetic.map((line, idx) => (
+              {t.story.poeticLines.map((line, idx) => (
                 <p
                   key={idx}
                   className="story-line font-mr-serif text-xl sm:text-2xl font-medium leading-relaxed text-[#082356]"
@@ -158,8 +164,7 @@ export const StoryScene: React.FC = () => {
             </div>
 
             <p className="story-line pt-2 font-mr-sans text-sm sm:text-base leading-relaxed text-[#0B2E6B]/80">
-              चिमुकल्या पावलांची चाहूल, निरागस हास्याची जादू आणि घरातील प्रत्येकाच्या डोळ्यांत चमकणारा अभिमान —
-              हा संपूर्ण प्रवास आज पहिल्या वाढदिवसाच्या मंगल सोहळ्यात फुलून आला आहे.
+              {t.story.paragraph}
             </p>
           </div>
         </div>

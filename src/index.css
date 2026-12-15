@@ -38,10 +38,14 @@
 
 .font-mr-serif {
   font-family: var(--font-devanagari-serif);
+  line-height: 1.45;
+  overflow-wrap: break-word;
 }
 
 .font-mr-sans {
   font-family: var(--font-devanagari-sans);
+  line-height: 1.6;
+  overflow-wrap: break-word;
 }
 
 .font-en-display {

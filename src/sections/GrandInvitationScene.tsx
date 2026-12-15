@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Calendar, Clock, FileImage, MailOpen, MapPin, Sparkles, X } from 'lucide-react';
 import { INVITATION_DATA } from '../data/invitationData';
+import { useLanguage } from '../i18n/LanguageProvider';
 import {
   GoldCornerFiligree,
   GoldenLotusDivider,
@@ -19,6 +20,7 @@ const ROYAL_BURST_PARTICLES = Array.from({ length: 20 }, (_, i) => ({
 export const GrandInvitationScene: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [showOriginalModal, setShowOriginalModal] = useState(false);
+  const { t } = useLanguage();
 
   return (
     <section
@@ -32,18 +34,16 @@ export const GrandInvitationScene: React.FC = () => {
       />
 
       <div className="relative z-10 mx-auto max-w-4xl text-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#0F3D8A]/25 bg-white px-4 py-1 font-en-display text-[11px] uppercase tracking-[0.22em] text-[#0F3D8A] shadow-sm">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#0F3D8A]/25 bg-white px-4 py-1 font-en-display text-[11px] uppercase tracking-[0.18em] text-[#0F3D8A] shadow-sm">
           <MailOpen className="h-3.5 w-3.5 text-[#1752B5]" />
-          The Grand Invitation
+          {t.invitation.eyebrow}
         </span>
 
         <h2 className="mt-4 font-mr-serif text-2xl sm:text-4xl font-bold text-[#082356]">
-          स्नेहपूर्ण आमंत्रण पत्रिका
+          {t.invitation.heading}
         </h2>
         <p className="mt-2 font-mr-sans text-sm sm:text-base text-[#0B2E6B]/80">
-          {isOpen
-            ? 'आपली स्नेहपूर्ण उपस्थिती आमच्या आनंदात भर घालेल.'
-            : 'आमंत्रण पत्रिका पाहण्यासाठी शुभ्र कमळ मोहरेवर क्लिक करा.'}
+          {isOpen ? t.invitation.hintOpen : t.invitation.hintClosed}
         </p>
         <GoldenLotusDivider className="mt-4" />
 
@@ -97,7 +97,7 @@ export const GrandInvitationScene: React.FC = () => {
                     setIsOpen(true);
                   }
                 }}
-                aria-label="निमंत्रण लिफाफा उघडा"
+                aria-label={t.invitation.envelopeAria}
                 className="group relative mx-auto h-72 sm:h-80 w-full max-w-lg cursor-pointer select-none rounded-3xl border-2 border-white bg-gradient-to-br from-[#5BA8FF] via-[#2878E8] to-[#1554B8] p-6 ring-2 ring-[#7EC0FF]/60 shadow-[0_28px_60px_-15px_rgba(22,85,188,0.38)] transition"
               >
                 {/* Envelope Inner Border */}
@@ -120,15 +120,17 @@ export const GrandInvitationScene: React.FC = () => {
                   className="relative z-20 mx-auto mt-16 sm:mt-20 flex h-20 w-20 sm:h-24 sm:w-24 flex-col items-center justify-center rounded-full border-2 border-[#0F3D8A] bg-pearl-metallic text-[#082356] ring-4 ring-white/40 shadow-[0_12px_30px_rgba(4,18,48,0.45)] transition group-hover:scale-110"
                 >
                   <Sparkles className="h-6 w-6 text-[#0F3D8A]" />
-                  <span className="mt-0.5 font-mr-serif text-[11px] font-bold">उघडा</span>
+                  <span className="mt-0.5 font-mr-serif text-[11px] font-bold">
+                    {t.invitation.sealText}
+                  </span>
                 </motion.div>
 
                 <div className="relative z-10 mt-6 sm:mt-8 text-center">
                   <p className="font-mr-serif text-lg sm:text-xl font-bold text-white">
-                    {INVITATION_DATA.spiritualGreeting}
+                    {t.invitation.envelopeGreeting}
                   </p>
                   <p className="mt-1 font-mr-sans text-xs sm:text-sm text-[#DCEBFF]">
-                    {INVITATION_DATA.eventTitle} — निमंत्रण पाहण्यासाठी क्लिक करा
+                    {t.invitation.cardTitle} — {t.invitation.envelopePrompt}
                   </p>
                 </div>
               </motion.div>
@@ -148,22 +150,22 @@ export const GrandInvitationScene: React.FC = () => {
                 <WhiteBlueFloralCluster flip className="pointer-events-none absolute -bottom-5 -right-5 w-24 sm:w-32 opacity-80" />
 
                 <div className="relative z-10 mx-auto max-w-xl">
-                  {/* Exact Marathi Spiritual Header */}
+                  {/* Spiritual Header */}
                   <p className="font-mr-serif text-xl sm:text-2xl font-bold text-[#0F3D8A]">
-                    {INVITATION_DATA.spiritualGreeting}
+                    {t.invitation.cardGreeting}
                   </p>
                   <GoldenLotusDivider className="mt-2" />
 
                   {/* Royal Blue Ribbon Header */}
                   <div className="mt-5 inline-block rounded-2xl border-2 border-white bg-royal-ribbon px-6 py-3.5 sm:px-9 sm:py-4 ring-2 ring-[#0F3D8A]/30 shadow-lg">
                     <h3 className="font-mr-serif text-2xl sm:text-3xl font-bold text-white leading-snug">
-                      {INVITATION_DATA.eventTitle}
+                      {t.invitation.cardTitle}
                     </h3>
                   </div>
 
-                  {/* Exact Marathi Invitation Verse */}
+                  {/* Invitation Verse */}
                   <p className="mt-6 font-mr-serif text-base sm:text-xl font-medium leading-relaxed text-[#082356]">
-                    {INVITATION_DATA.invitationVerse}
+                    {t.invitation.verse}
                   </p>
 
                   {/* Royal Blue & White Event Details Box */}
@@ -174,10 +176,10 @@ export const GrandInvitationScene: React.FC = () => {
                       </span>
                       <div>
                         <p className="font-mr-serif text-base sm:text-lg font-bold text-[#082356]">
-                          {INVITATION_DATA.dateMr}
+                          {t.invitation.dateText}
                         </p>
                         <p className="font-en-editorial italic text-xs text-[#2568CC]">
-                          {INVITATION_DATA.dateEn}
+                          {t.invitation.dateSubtext}
                         </p>
                       </div>
                     </div>
@@ -190,10 +192,10 @@ export const GrandInvitationScene: React.FC = () => {
                       </span>
                       <div>
                         <p className="font-mr-serif text-base sm:text-lg font-bold text-[#082356]">
-                          {INVITATION_DATA.timeMr}
+                          {t.invitation.timeText}
                         </p>
                         <p className="font-en-editorial italic text-xs text-[#2568CC]">
-                          {INVITATION_DATA.timeEn}
+                          {t.invitation.timeSubtext}
                         </p>
                       </div>
                     </div>
@@ -206,12 +208,12 @@ export const GrandInvitationScene: React.FC = () => {
                       </span>
                       <div>
                         <p className="font-mr-serif text-base sm:text-lg font-bold text-[#082356]">
-                          {INVITATION_DATA.venueLabelMr} {INVITATION_DATA.venueLinesMr[0]}
+                          {t.invitation.venueLabel} {t.invitation.venueLines[0]}
                           <br />
-                          {INVITATION_DATA.venueLinesMr[1]}
+                          {t.invitation.venueLines[1]}
                         </p>
                         <p className="font-en-editorial italic text-xs text-[#2568CC]">
-                          {INVITATION_DATA.venueFullEn}
+                          {t.invitation.venueSubtext}
                         </p>
                       </div>
                     </div>
@@ -225,7 +227,7 @@ export const GrandInvitationScene: React.FC = () => {
                       className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#0F3D8A]/30 bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-[#0F3D8A] shadow-sm transition hover:bg-[#0F3D8A] hover:text-white"
                     >
                       <FileImage className="h-4 w-4" />
-                      मूळ निमंत्रण पत्रिका पहा
+                      {t.invitation.viewOriginalBtn}
                     </button>
 
                     <button
@@ -233,7 +235,7 @@ export const GrandInvitationScene: React.FC = () => {
                       onClick={() => setIsOpen(false)}
                       className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#0F3D8A]/20 bg-[#EEF5FF] px-4 py-2 text-xs sm:text-sm font-semibold text-[#082356] transition hover:bg-[#DCEBFF]"
                     >
-                      लिफाफा बंद करा
+                      {t.invitation.closeEnvelopeBtn}
                     </button>
                   </div>
                 </div>
@@ -263,14 +265,14 @@ export const GrandInvitationScene: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowOriginalModal(false)}
-                aria-label="बंद करा"
+                aria-label={t.invitation.originalModalCloseAria}
                 className="absolute top-4 right-4 z-10 cursor-pointer rounded-full bg-[#0F3D8A] p-2 text-white shadow-lg transition hover:bg-[#082356]"
               >
                 <X className="h-5 w-5" />
               </button>
               <img
                 src={INVITATION_DATA.assets.originalCard}
-                alt="मूळ निमंत्रण पत्रिका"
+                alt={t.invitation.originalModalAlt}
                 className="max-h-[84vh] w-full rounded-2xl object-contain"
               />
             </motion.div>

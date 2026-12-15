@@ -13,6 +13,7 @@ import { EventDetailsScene } from './sections/EventDetailsScene';
 import { SpiritualFamilySection } from './sections/SpiritualFamilySection';
 import { ClosingScene } from './sections/ClosingScene';
 import { ambientPlayer } from './utils/ambientAudio';
+import { useLanguage } from './i18n/LanguageProvider';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -20,6 +21,7 @@ export function App() {
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
   const [showCurtain, setShowCurtain] = useState(true);
   const lenisRef = useRef<Lenis | null>(null);
+  const { t, isSwitching } = useLanguage();
 
   useEffect(() => {
     const timer = window.setTimeout(() => setShowCurtain(false), 950);
@@ -82,10 +84,10 @@ export function App() {
         >
           <div className="h-14 w-14 rounded-full border-2 border-[#7EC0FF] border-t-[#1554B8] animate-spin shadow-[0_0_24px_rgba(126,192,255,0.45)]" />
           <p className="mt-4 font-mr-serif text-xl font-bold text-[#0F4094]">
-            ॥ जय भीम ॥
+            {t.curtain.greeting}
           </p>
           <p className="mt-1 font-en-editorial italic text-sm text-[#1E6AE0]">
-            Opening Celebration Story...
+            {t.curtain.loading}
           </p>
         </div>
       )}
@@ -98,16 +100,22 @@ export function App() {
         onNavigate={handleNavigate}
       />
 
-      <main>
-        <HeroScene onEnterStory={handleEnterStory} />
-        <StoryScene />
-        <PrincessShowcaseScene />
-        <GrandInvitationScene />
-        <EventDetailsScene />
-        <SpiritualFamilySection />
-      </main>
+      <div
+        className={`transition-opacity duration-[240ms] ease-out ${
+          isSwitching ? 'opacity-65' : 'opacity-100'
+        }`}
+      >
+        <main>
+          <HeroScene onEnterStory={handleEnterStory} />
+          <StoryScene />
+          <PrincessShowcaseScene />
+          <GrandInvitationScene />
+          <EventDetailsScene />
+          <SpiritualFamilySection />
+        </main>
 
-      <ClosingScene />
+        <ClosingScene />
+      </div>
     </MotionConfig>
   );
 }

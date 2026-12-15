@@ -1,11 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
+import { useLanguage } from '../i18n/LanguageProvider';
+
 /**
  * Realistic Swiss-inspired Royal Blue & Pearl White wristwatch illustration.
  * Hour and minute hands point to 6:00 (matching 6 PM celebration start) with a live sweeping second hand.
  */
 export const LuxuryWatch: React.FC = () => {
+  const { language } = useLanguage();
   const minuteTicks = Array.from({ length: 60 }, (_, i) => i);
 
   return (
@@ -199,10 +202,10 @@ export const LuxuryWatch: React.FC = () => {
             fill="#1554B8"
             fontSize="5.4"
             fontWeight="700"
-            letterSpacing="1.3"
-            className="font-en-display"
+            letterSpacing={language === 'mr' ? '0.4' : '1.3'}
+            className={language === 'mr' ? 'font-mr-sans' : 'font-en-display'}
           >
-            SHUBH • MUHURT
+            {language === 'mr' ? 'शुभ • मुहूर्त' : 'SHUBH • MUHURT'}
           </text>
           <rect x="132" y="124" width="16" height="12" rx="2" fill="#FFFFFF" stroke="#1554B8" strokeWidth="0.9" />
           <text
@@ -223,10 +226,10 @@ export const LuxuryWatch: React.FC = () => {
             fill="#1E6AE0"
             fontSize="5"
             fontWeight="600"
-            letterSpacing="1"
-            className="font-en-display"
+            letterSpacing={language === 'mr' ? '0.2' : '1'}
+            className={language === 'mr' ? 'font-mr-sans' : 'font-en-display'}
           >
-            6 PM – 10 PM
+            {language === 'mr' ? 'सायं. ६ ते १०' : '6 PM – 10 PM'}
           </text>
 
           {/* Realistic Faceted Hour Hand pointing cleanly to 6:00 */}

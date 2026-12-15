@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { CheckCircle2, Heart, MessageCircle, Share2, Sparkles } from 'lucide-react';
 import { INVITATION_DATA } from '../data/invitationData';
+import { useLanguage } from '../i18n/LanguageProvider';
 import {
   GoldenLotusDivider,
   SoftCloudLayer,
@@ -11,15 +12,16 @@ import { MagneticButton } from '../components/MagneticButton';
 
 export const ClosingScene: React.FC = () => {
   const [confirmed, setConfirmed] = useState(false);
+  const { t } = useLanguage();
 
   const whatsappShareUrl = `https://wa.me/?text=${encodeURIComponent(
-    `${INVITATION_DATA.spiritualGreeting}\n*${INVITATION_DATA.eventTitle}*\n\n${INVITATION_DATA.invitationVerse}\n\n📅 ${INVITATION_DATA.dateMr}\n⏰ ${INVITATION_DATA.timeMr}\n📍 ${INVITATION_DATA.venueFullMr}\n\nआमंत्रण वेबसाइट पहा: ${
+    `${t.invitation.cardGreeting}\n*${t.invitation.cardTitle}*\n\n${t.invitation.verse}\n\n📅 ${t.invitation.dateText}\n⏰ ${t.invitation.timeText}\n📍 ${t.invitation.venueLabel} ${t.invitation.venueLines.join(' ')}\n\n${t.header.whatsappShareFooter} ${
       typeof window !== 'undefined' ? window.location.href : ''
     }`
   )}`;
 
   const whatsappRsvpUrl = `https://wa.me/${INVITATION_DATA.contacts[0].whatsapp}?text=${encodeURIComponent(
-    `॥ जय भीम ॥ आम्ही मंगळवार, २२ डिसेंबर २०२६ रोजी होणाऱ्या प्रथम वाढदिवस व नामकरण सोहळ्यास नक्की उपस्थित राहणार आहोत! चिमुकलीला मनापासून आशीर्वाद!`
+    t.closing.whatsappRsvpMessage
   )}`;
 
   return (
@@ -46,7 +48,7 @@ export const ClosingScene: React.FC = () => {
             <div className="aspect-[3/4] w-full overflow-hidden rounded-t-[162px] rounded-b-[24px]">
               <img
                 src={INVITATION_DATA.assets.babyBeachSunset}
-                alt="सूर्यास्ताच्या प्रकाशात आनंदी चिमुकली"
+                alt={t.closing.portraitAlt}
                 loading="lazy"
                 className="h-full w-full object-cover object-[56%_28%]"
               />
@@ -67,32 +69,32 @@ export const ClosingScene: React.FC = () => {
           <GoldenLotusDivider className="mb-5" />
 
           <h2 className="font-mr-serif text-2xl sm:text-4xl font-bold leading-snug text-[#082356]">
-            {INVITATION_DATA.closingLine1}
+            {t.closing.line1}
           </h2>
           <p className="mt-3 font-mr-serif text-xl sm:text-2xl font-semibold text-[#1752B5]">
-            {INVITATION_DATA.closingLine2}
+            {t.closing.line2}
           </p>
 
           <p className="mt-3 font-en-editorial italic text-lg text-[#0F3D8A]">
-            Little hands, big dreams — we can&apos;t wait to celebrate with you!
+            {t.closing.poeticLine}
           </p>
 
           {/* Interactive RSVP CTA + WhatsApp Sharing */}
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
             <MagneticButton
               onClick={() => setConfirmed(true)}
-              ariaLabel={INVITATION_DATA.closingCta}
+              ariaLabel={confirmed ? t.closing.ctaConfirmed : t.closing.ctaDefault}
               className="rounded-full border-2 border-white bg-royal-ribbon px-8 py-3.5 text-base sm:text-lg font-semibold text-white ring-2 ring-[#0F3D8A]/25 shadow-[0_18px_40px_-8px_rgba(8,35,86,0.48)] hover:shadow-[0_22px_45px_-8px_rgba(23,82,181,0.58)]"
             >
               {confirmed ? (
                 <>
                   <CheckCircle2 className="h-5 w-5 text-[#DCEBFF]" />
-                  <span className="font-mr-serif">धन्यवाद! आपली वाट पाहत आहोत</span>
+                  <span className="font-mr-serif">{t.closing.ctaConfirmed}</span>
                 </>
               ) : (
                 <>
                   <Heart className="h-5 w-5 text-[#DCEBFF]" />
-                  <span className="font-mr-serif">{INVITATION_DATA.closingCta}</span>
+                  <span className="font-mr-serif">{t.closing.ctaDefault}</span>
                 </>
               )}
             </MagneticButton>
@@ -104,7 +106,7 @@ export const ClosingScene: React.FC = () => {
               className="inline-flex items-center gap-2 rounded-full border-2 border-[#0F3D8A]/25 bg-white px-6 py-3.5 text-sm sm:text-base font-semibold text-[#0F3D8A] shadow-md transition hover:bg-[#0F3D8A] hover:text-white"
             >
               <Share2 className="h-4 w-4" />
-              <span className="font-mr-sans">WhatsApp वर शेअर करा</span>
+              <span className="font-mr-sans">{t.closing.shareBtn}</span>
             </a>
           </div>
 
@@ -116,10 +118,10 @@ export const ClosingScene: React.FC = () => {
             >
               <p className="flex items-center justify-center gap-1.5 font-mr-serif text-base font-bold text-[#0F3D8A]">
                 <Sparkles className="h-4 w-4 text-[#2568CC]" />
-                आपल्या स्नेहाबद्दल मनःपूर्वक आभार!
+                {t.closing.confirmedTitle}
               </p>
               <p className="mt-1 font-mr-sans text-xs sm:text-sm text-[#082356]/80">
-                हवं असल्यास आपण थेट WhatsApp द्वारे कुटुंबाला उपस्थिती कळवू शकता:
+                {t.closing.confirmedSubtitle}
               </p>
               <a
                 href={whatsappRsvpUrl}
@@ -128,7 +130,7 @@ export const ClosingScene: React.FC = () => {
                 className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#1C9D52] px-5 py-2 text-xs font-semibold text-white shadow transition hover:bg-[#158343]"
               >
                 <MessageCircle className="h-3.5 w-3.5" />
-                WhatsApp वर कळवा
+                {t.closing.confirmedWhatsappBtn}
               </a>
             </motion.div>
           )}
@@ -136,10 +138,10 @@ export const ClosingScene: React.FC = () => {
           {/* Footer Spiritual Emblem */}
           <div className="mt-12 pt-6 border-t border-[#0F3D8A]/20">
             <p className="font-mr-serif text-sm font-semibold text-[#0F3D8A]">
-              {INVITATION_DATA.spiritualGreeting} &nbsp;•&nbsp; {INVITATION_DATA.eventTitle}
+              {t.closing.footerTop}
             </p>
             <p className="mt-1 font-mr-sans text-xs text-[#082356]/70">
-              {INVITATION_DATA.dateShortMr} &nbsp;|&nbsp; {INVITATION_DATA.venueFullMr}
+              {t.closing.footerBottom}
             </p>
           </div>
         </motion.div>

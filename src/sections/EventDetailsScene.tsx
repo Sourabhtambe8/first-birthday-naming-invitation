@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { CalendarPlus, Clock, MapPin, Navigation } from 'lucide-react';
 import { INVITATION_DATA } from '../data/invitationData';
+import { useLanguage } from '../i18n/LanguageProvider';
 import { GoldenLotusDivider } from '../components/BotanicalOrnament';
 import { LuxuryWatch } from '../components/LuxuryWatch';
 import { MagneticButton } from '../components/MagneticButton';
@@ -30,46 +31,12 @@ function getTimeLeft(): TimeLeft {
   };
 }
 
-function downloadIcsFile(): void {
-  const icsLines = [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//Birthday & Naming Ceremony Invitation//MR',
-    'BEGIN:VEVENT',
-    'UID:first-birthday-naming-20261222@jadhavfamily',
-    'DTSTAMP:20261215T073000Z',
-    'DTSTART;TZID=Asia/Kolkata:20261222T180000',
-    'DTEND;TZID=Asia/Kolkata:20261222T220000',
-    `SUMMARY:${INVITATION_DATA.eventTitle}`,
-    `DESCRIPTION:${INVITATION_DATA.invitationVerse}`,
-    `LOCATION:${INVITATION_DATA.venueFullMr}`,
-    'END:VEVENT',
-    'END:VCALENDAR',
-  ].join('\r\n');
-
-  const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'Birthday-Naming-Ceremony-Invitation.ics';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-}
-
-const GOOGLE_CALENDAR_URL = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
-  INVITATION_DATA.eventTitle
-)}&dates=20261222T123000Z/20261222T163000Z&details=${encodeURIComponent(
-  INVITATION_DATA.invitationVerse
-)}&location=${encodeURIComponent(INVITATION_DATA.venueFullEn)}`;
-
 const DEC_2026_DAYS = Array.from({ length: 31 }, (_, i) => i + 1);
-// Dec 1, 2026 is Tuesday (index 2 in Sun..Sat)
 const DEC_2026_LEADING_BLANKS = [0, 1];
 
 export const EventDetailsScene: React.FC = () => {
   const [timeLeft, setTimeLeft] = useState<TimeLeft>(getTimeLeft);
+  const { t } = useLanguage();
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -78,6 +45,40 @@ export const EventDetailsScene: React.FC = () => {
     return () => window.clearInterval(id);
   }, []);
 
+  const downloadIcsFile = () => {
+    const icsLines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Birthday & Naming Ceremony Invitation//MR-EN',
+      'BEGIN:VEVENT',
+      'UID:first-birthday-naming-20261222@jadhavfamily',
+      'DTSTAMP:20261215T073000Z',
+      'DTSTART;TZID=Asia/Kolkata:20261222T180000',
+      'DTEND;TZID=Asia/Kolkata:20261222T220000',
+      `SUMMARY:${t.details.icsSummary}`,
+      `DESCRIPTION:${t.details.icsDescription}`,
+      `LOCATION:${t.details.icsLocation}`,
+      'END:VEVENT',
+      'END:VCALENDAR',
+    ].join('\r\n');
+
+    const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Birthday-Naming-Ceremony-Invitation.ics';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
+  const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
+    t.details.icsSummary
+  )}&dates=20261222T123000Z/20261222T163000Z&details=${encodeURIComponent(
+    t.details.icsDescription
+  )}&location=${encodeURIComponent(t.details.icsLocation)}`;
+
   return (
     <section
       id="details"
@@ -85,11 +86,11 @@ export const EventDetailsScene: React.FC = () => {
     >
       <div className="mx-auto max-w-6xl">
         <div className="text-center">
-          <span className="inline-block rounded-full border border-[#0F3D8A]/25 bg-white px-4 py-1 font-en-display text-[11px] uppercase tracking-[0.22em] text-[#0F3D8A] shadow-sm">
-            A Day to Remember
+          <span className="inline-block rounded-full border border-[#0F3D8A]/25 bg-white px-4 py-1 font-en-display text-[11px] uppercase tracking-[0.18em] text-[#0F3D8A] shadow-sm">
+            {t.details.eyebrow}
           </span>
           <h2 className="mt-4 font-mr-serif text-2xl sm:text-4xl font-bold text-[#082356]">
-            मंगल सोहळ्याची वेळ आणि ठिकाण
+            {t.details.heading}
           </h2>
           <GoldenLotusDivider className="mt-3" />
         </div>
@@ -103,22 +104,22 @@ export const EventDetailsScene: React.FC = () => {
         >
           {timeLeft.reached ? (
             <p className="font-mr-serif text-xl sm:text-2xl font-bold text-white">
-              आजचा मंगल सोहळा! आपल्या स्वागतासाठी आम्ही सज्ज आहोत.
+              {t.details.countdownReached}
             </p>
           ) : (
             <>
-              <p className="font-en-display text-[11px] uppercase tracking-[0.24em] text-[#DCEBFF]">
-                Countdown to the Celebration
+              <p className="font-en-display text-[11px] uppercase tracking-[0.2em] text-[#DCEBFF]">
+                {t.details.countdownTitle}
               </p>
               <div className="mt-4 grid grid-cols-4 gap-2 sm:gap-4">
                 {[
-                  { label: 'दिवस', value: timeLeft.days },
-                  { label: 'तास', value: timeLeft.hours },
-                  { label: 'मिनिटे', value: timeLeft.minutes },
-                  { label: 'सेकंद', value: timeLeft.seconds },
+                  { key: 'days', label: t.details.countdownUnits.days, value: timeLeft.days },
+                  { key: 'hours', label: t.details.countdownUnits.hours, value: timeLeft.hours },
+                  { key: 'minutes', label: t.details.countdownUnits.minutes, value: timeLeft.minutes },
+                  { key: 'seconds', label: t.details.countdownUnits.seconds, value: timeLeft.seconds },
                 ].map((unit) => (
                   <div
-                    key={unit.label}
+                    key={unit.key}
                     className="rounded-2xl border border-white/25 bg-white/10 py-3 backdrop-blur-sm"
                   >
                     <div className="font-en-display text-2xl sm:text-4xl font-bold text-white">
@@ -132,7 +133,7 @@ export const EventDetailsScene: React.FC = () => {
           )}
         </motion.div>
 
-        {/* Three Illustrated Detail Cards: Animated Calendar, Animated Clock, Venue Location */}
+        {/* Three Illustrated Detail Cards: Animated Calendar, Luxury Watch, Venue Location */}
         <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-3">
           {/* Card 1: Animated Calendar */}
           <motion.div
@@ -143,19 +144,18 @@ export const EventDetailsScene: React.FC = () => {
             className="royal-double-frame flex flex-col justify-between rounded-3xl bg-white p-6 sm:p-7"
           >
             <div>
-              <div className="flex items-center justify-between">
-                <span className="font-en-display text-xs uppercase tracking-[0.2em] text-[#0F3D8A]">
-                  December 2026
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-en-display text-xs uppercase tracking-[0.16em] text-[#0F3D8A]">
+                  {t.details.calendarMonth}
                 </span>
                 <span className="rounded-full bg-[#0F3D8A] px-3 py-1 font-mr-sans text-xs font-semibold text-white">
-                  मंगळवार
+                  {t.details.calendarDayBadge}
                 </span>
               </div>
 
-              {/* Mini Calendar Grid highlighting 22 Dec 2026 */}
               <div className="mt-4 rounded-2xl border border-[#DCEBFF] bg-[#F5F9FF] p-3.5">
-                <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold text-[#0F3D8A]/70">
-                  {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => (
+                <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold text-[#0F3D8A]/75">
+                  {t.details.weekdays.map((d, i) => (
                     <span key={i}>{d}</span>
                   ))}
                 </div>
@@ -184,10 +184,10 @@ export const EventDetailsScene: React.FC = () => {
 
             <div className="mt-5 text-center">
               <h3 className="font-mr-serif text-xl font-bold text-[#082356]">
-                {INVITATION_DATA.dateMr}
+                {t.details.dateHeading}
               </h3>
               <p className="mt-0.5 font-en-editorial italic text-sm text-[#2568CC]">
-                {INVITATION_DATA.dateEn}
+                {t.details.dateSubheading}
               </p>
             </div>
           </motion.div>
@@ -201,8 +201,8 @@ export const EventDetailsScene: React.FC = () => {
             className="royal-double-frame flex flex-col justify-between rounded-3xl bg-white p-6 sm:p-7 text-center"
           >
             <div>
-              <span className="font-en-display text-xs uppercase tracking-[0.2em] text-[#0F3D8A]">
-                Evening Celebration
+              <span className="font-en-display text-xs uppercase tracking-[0.18em] text-[#0F3D8A]">
+                {t.details.watchTitle}
               </span>
 
               <LuxuryWatch />
@@ -211,13 +211,13 @@ export const EventDetailsScene: React.FC = () => {
             <div className="mt-6">
               <div className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF5FF] px-3.5 py-1 text-xs font-semibold text-[#0F3D8A]">
                 <Clock className="h-3.5 w-3.5 text-[#1752B5]" />
-                <span>स्नेहभोजन व आनंद सोहळा</span>
+                <span>{t.details.watchPill}</span>
               </div>
               <h3 className="mt-3 font-mr-serif text-xl font-bold text-[#082356]">
-                {INVITATION_DATA.timeMr}
+                {t.details.timeHeading}
               </h3>
               <p className="mt-0.5 font-en-editorial italic text-sm text-[#2568CC]">
-                {INVITATION_DATA.timeEn}
+                {t.details.timeSubheading}
               </p>
             </div>
           </motion.div>
@@ -231,8 +231,8 @@ export const EventDetailsScene: React.FC = () => {
             className="royal-double-frame flex flex-col justify-between rounded-3xl bg-white p-6 sm:p-7 text-center"
           >
             <div>
-              <span className="font-en-display text-xs uppercase tracking-[0.2em] text-[#0F3D8A]">
-                Venue & Directions
+              <span className="font-en-display text-xs uppercase tracking-[0.18em] text-[#0F3D8A]">
+                {t.details.venueEyebrow}
               </span>
 
               <div className="mx-auto mt-5 flex h-24 w-24 items-center justify-center rounded-full border-2 border-[#0F3D8A]/20 bg-gradient-to-b from-[#0F3D8A] to-[#1752B5] shadow-lg">
@@ -240,12 +240,12 @@ export const EventDetailsScene: React.FC = () => {
               </div>
 
               <h3 className="mt-5 font-mr-serif text-xl sm:text-2xl font-bold leading-snug text-[#082356]">
-                {INVITATION_DATA.venueLinesMr[0]}
+                {t.details.venueLines[0]}
                 <br />
-                {INVITATION_DATA.venueLinesMr[1]}
+                {t.details.venueLines[1]}
               </h3>
               <p className="mt-1 font-en-editorial italic text-sm text-[#2568CC]">
-                {INVITATION_DATA.venueFullEn}
+                {t.details.venueSubheading}
               </p>
             </div>
 
@@ -257,18 +257,18 @@ export const EventDetailsScene: React.FC = () => {
                 className="w-full rounded-full border-2 border-white bg-royal-ribbon px-5 py-2.5 text-sm font-semibold text-white shadow-md hover:shadow-lg"
               >
                 <Navigation className="h-4 w-4 text-[#DCEBFF]" />
-                <span>Google Maps दिशा पहा</span>
+                <span>{t.details.mapsBtn}</span>
               </MagneticButton>
 
               <div className="grid grid-cols-2 gap-2">
                 <a
-                  href={GOOGLE_CALENDAR_URL}
+                  href={googleCalendarUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#0F3D8A]/25 bg-[#F4F8FF] px-3 py-2 text-xs font-semibold text-[#0F3D8A] transition hover:bg-[#0F3D8A] hover:text-white"
                 >
                   <CalendarPlus className="h-3.5 w-3.5" />
-                  <span>Google Cal</span>
+                  <span>{t.details.googleCalBtn}</span>
                 </a>
                 <button
                   type="button"
@@ -276,7 +276,7 @@ export const EventDetailsScene: React.FC = () => {
                   className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#0F3D8A]/25 bg-white px-3 py-2 text-xs font-semibold text-[#0F3D8A] transition hover:bg-[#0F3D8A] hover:text-white"
                 >
                   <CalendarPlus className="h-3.5 w-3.5" />
-                  <span>Add (.ics)</span>
+                  <span>{t.details.icsBtn}</span>
                 </button>
               </div>
             </div>

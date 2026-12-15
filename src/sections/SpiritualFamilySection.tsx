@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { MessageCircle, Phone } from 'lucide-react';
 import { INVITATION_DATA } from '../data/invitationData';
+import { useLanguage } from '../i18n/LanguageProvider';
 import {
   DharmaWheelWatermark,
   GoldenLotusDivider,
@@ -9,6 +10,8 @@ import {
 } from '../components/BotanicalOrnament';
 
 export const SpiritualFamilySection: React.FC = () => {
+  const { t } = useLanguage();
+
   return (
     <section
       id="family"
@@ -35,10 +38,10 @@ export const SpiritualFamilySection: React.FC = () => {
 
           <div className="relative z-10">
             <p className="font-mr-serif text-lg sm:text-xl font-bold text-[#1554B8]">
-              {INVITATION_DATA.spiritualGreeting}
+              {t.family.spiritualGreeting}
             </p>
             <p className="mt-1 font-en-editorial italic text-sm text-[#1E6AE0]">
-              With Peace, Compassion & Blessings of the Triple Gem
+              {t.family.spiritualSubtitle}
             </p>
             <GoldenLotusDivider className="mt-3" />
 
@@ -48,28 +51,28 @@ export const SpiritualFamilySection: React.FC = () => {
                 <div className="h-28 w-28 sm:h-32 sm:w-32 overflow-hidden rounded-full border-2 border-white bg-white p-0.5 ring-4 ring-[#CDE7FF] shadow-lg">
                   <img
                     src={INVITATION_DATA.assets.buddha}
-                    alt="भगवान गौतम बुद्ध"
+                    alt={t.family.buddhaCaption}
                     loading="lazy"
                     className="h-full w-full rounded-full object-cover"
                   />
                 </div>
                 <p className="mt-3 font-mr-serif text-sm sm:text-base font-semibold text-[#0F4094]">
-                  तथागत भगवान गौतम बुद्ध
+                  {t.family.buddhaCaption}
                 </p>
               </div>
 
               {/* Bhante Blessing Centerpiece */}
               <div className="flex flex-col items-center">
                 <div className="inline-block rounded-full border border-white bg-royal-ribbon px-6 py-1.5 font-mr-serif text-sm sm:text-base font-bold text-white shadow-md">
-                  {INVITATION_DATA.bhanteTitle}
+                  {t.family.bhanteBadge}
                 </div>
                 <div className="mt-3 rounded-2xl border border-[#A9D6FF] bg-white px-6 py-3 shadow-sm">
                   <p className="font-en-display text-base sm:text-xl font-semibold tracking-wide text-[#0F4094]">
-                    {INVITATION_DATA.bhanteName}
+                    {t.family.bhanteName}
                   </p>
                 </div>
                 <p className="mt-2 font-mr-sans text-xs text-[#1E6AE0]">
-                  पावन सानिध्य व मंगल आशीर्वाद
+                  {t.family.bhanteSubtext}
                 </p>
               </div>
 
@@ -77,13 +80,13 @@ export const SpiritualFamilySection: React.FC = () => {
                 <div className="h-28 w-28 sm:h-32 sm:w-32 overflow-hidden rounded-full border-2 border-white bg-white p-0.5 ring-4 ring-[#CDE7FF] shadow-lg">
                   <img
                     src={INVITATION_DATA.assets.ambedkar}
-                    alt="भारतरत्न डॉ. बाबासाहेब आंबेडकर"
+                    alt={t.family.ambedkarCaption}
                     loading="lazy"
                     className="h-full w-full rounded-full object-cover"
                   />
                 </div>
                 <p className="mt-3 font-mr-serif text-sm sm:text-base font-semibold text-[#0F4094]">
-                  डॉ. बाबासाहेब आंबेडकर
+                  {t.family.ambedkarCaption}
                 </p>
               </div>
             </div>
@@ -92,7 +95,7 @@ export const SpiritualFamilySection: React.FC = () => {
             <div className="mx-auto mt-8 max-w-sm">
               <img
                 src={INVITATION_DATA.assets.stupa}
-                alt="बौद्ध स्तूप व बोधिवृक्ष"
+                alt={t.family.stupaAlt}
                 loading="lazy"
                 className="mx-auto h-auto w-full opacity-95 mix-blend-multiply"
               />
@@ -108,44 +111,44 @@ export const SpiritualFamilySection: React.FC = () => {
           transition={{ duration: 0.85, delay: 0.1 }}
           className="mt-14 text-center"
         >
-          <span className="inline-block rounded-full border border-[#7EC0FF]/70 bg-white px-4 py-1 font-en-display text-[11px] uppercase tracking-[0.22em] text-[#1554B8] shadow-sm">
-            Our Family, Our Happiness
+          <span className="inline-block rounded-full border border-[#7EC0FF]/70 bg-white px-4 py-1 font-en-display text-[11px] uppercase tracking-[0.18em] text-[#1554B8] shadow-sm">
+            {t.family.familyEyebrow}
           </span>
           <h2 className="mt-3 font-mr-serif text-2xl sm:text-3xl font-bold text-[#0F4094]">
-            स्नेही परिवार व निमंत्रक
+            {t.family.familyHeading}
           </h2>
           <p className="mt-1 font-en-editorial italic text-base sm:text-lg text-[#1E6AE0]">
-            Your presence will make our little one&apos;s special day even more beautiful.
+            {t.family.familySubtitle}
           </p>
 
           <div className="mt-8 space-y-6">
             {/* Parents */}
             <div className="royal-double-frame mx-auto max-w-2xl rounded-3xl bg-white p-6">
               <div className="inline-block rounded-full bg-royal-ribbon px-6 py-1 font-mr-serif text-sm sm:text-base font-bold text-white shadow">
-                {INVITATION_DATA.parentsTitle}
+                {t.family.parentsTitle}
               </div>
               <div className="mt-4 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-6 font-mr-serif text-lg sm:text-xl font-semibold text-[#0F4094]">
-                <span>{INVITATION_DATA.parents[0]}</span>
+                <span>{t.family.parents[0]}</span>
                 <span className="hidden sm:inline text-[#7EC0FF]" aria-hidden="true">
                   |
                 </span>
-                <span>{INVITATION_DATA.parents[1]}</span>
+                <span>{t.family.parents[1]}</span>
               </div>
             </div>
 
             {/* Grandparents */}
             <div className="royal-double-frame mx-auto max-w-3xl rounded-3xl bg-white p-6">
               <div className="inline-block rounded-full bg-royal-ribbon px-6 py-1 font-mr-serif text-sm sm:text-base font-bold text-white shadow">
-                {INVITATION_DATA.grandparentsTitle}
+                {t.family.grandparentsTitle}
               </div>
               <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:divide-x sm:divide-[#CDE7FF]">
                 <div className="space-y-1 font-mr-serif text-base sm:text-lg font-medium text-[#0F4094]">
-                  {INVITATION_DATA.grandparentsLeft.map((name) => (
+                  {t.family.grandparentsLeft.map((name) => (
                     <p key={name}>{name}</p>
                   ))}
                 </div>
                 <div className="space-y-1 font-mr-serif text-base sm:text-lg font-medium text-[#0F4094]">
-                  {INVITATION_DATA.grandparentsRight.map((name) => (
+                  {t.family.grandparentsRight.map((name) => (
                     <p key={name}>{name}</p>
                   ))}
                 </div>
@@ -155,8 +158,8 @@ export const SpiritualFamilySection: React.FC = () => {
             {/* Little Inviter */}
             <div className="mx-auto max-w-xl rounded-full border border-[#7EC0FF]/70 bg-white px-6 py-3 shadow-sm">
               <p className="font-mr-serif text-base sm:text-lg font-semibold text-[#1554B8]">
-                {INVITATION_DATA.littleInviterLabel}{' '}
-                <span className="text-[#0F4094] font-bold">{INVITATION_DATA.littleInviterName}</span>
+                {t.family.littleInviterLabel}{' '}
+                <span className="text-[#0F4094] font-bold">{t.family.littleInviterName}</span>
               </p>
             </div>
           </div>
@@ -172,10 +175,10 @@ export const SpiritualFamilySection: React.FC = () => {
           className="mt-14 rounded-3xl border-2 border-white bg-royal-ribbon p-6 sm:p-8 text-center text-white ring-2 ring-[#7EC0FF]/60 shadow-[0_24px_55px_-14px_rgba(22,85,188,0.35)]"
         >
           <p className="font-mr-serif text-xl sm:text-2xl font-bold text-white">
-            {INVITATION_DATA.contactsTitle}
+            {t.family.contactsTitle}
           </p>
           <p className="mt-1 font-mr-sans text-xs sm:text-sm text-[#EBF5FF]">
-            कोणत्याही मदतीसाठी किंवा मार्गदर्शनासाठी संपर्क साधा
+            {t.family.contactsSubtitle}
           </p>
 
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 max-w-2xl mx-auto">
@@ -193,18 +196,18 @@ export const SpiritualFamilySection: React.FC = () => {
                     className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-[#1554B8] shadow transition hover:bg-[#EBF5FF]"
                   >
                     <Phone className="h-3.5 w-3.5" />
-                    Call
+                    {t.family.callBtn}
                   </a>
                   <a
                     href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(
-                      '॥ जय भीम ॥ प्रथम वाढदिवस व नामकरण सोहळ्याच्या आमंत्रणाबद्दल धन्यवाद!'
+                      t.family.whatsappReplyText
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 rounded-full bg-[#1C9D52] px-4 py-1.5 text-xs font-semibold text-white shadow transition hover:bg-[#158343]"
                   >
                     <MessageCircle className="h-3.5 w-3.5" />
-                    WhatsApp
+                    {t.family.whatsappBtn}
                   </a>
                 </div>
               </div>
