@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@theme {
+  --font-devanagari-serif: "Noto Serif Devanagari", Georgia, serif;
+  --font-devanagari-sans: "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif;
+  --font-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+
+  --color-royal-800: #0F4094;
+  --color-royal-700: #1554B8;
+  --color-royal-600: #1E6AE0;
+  --color-baby-400: #7EC0FF;
+  --color-baby-300: #A9D6FF;
+  --color-baby-200: #D2E9FF;
+  --color-baby-100: #EBF5FF;
+  --color-ivory: #FFFFFF;
+}
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+    background-color: #f4faff;
+    color: #0e387a;
+    font-family: var(--font-devanagari-sans);
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #e5f2ff 0%, #f5faff 45%, #ffffff 100%);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-mr-serif {
+  font-family: var(--font-devanagari-serif);
+}
+
+.font-mr-sans {
+  font-family: var(--font-devanagari-sans);
+}
+
+.font-en-display {
+  font-family: var(--font-display);
+}
+
+.font-en-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-en-script {
+  font-family: var(--font-script);
+}
+
+/* Luminous Baby Blue to Royal Blue ribbon gradient */
+.bg-royal-ribbon {
+  background: linear-gradient(145deg, #2d7df0 0%, #1655bc 55%, #0f4094 100%);
+}
+
+/* Pearl white & baby-blue metallic sheen */
+.bg-pearl-metallic {
+  background: linear-gradient(135deg, #ffffff 0%, #eef7ff 50%, #cde7ff 100%);
+}
+
+/* Airy Baby Blue & Pure White luxury double frame */
+.royal-double-frame {
+  position: relative;
+  border: 1.5px solid rgba(30, 106, 224, 0.22);
+  box-shadow:
+    0 22px 55px -15px rgba(22, 85, 188, 0.16),
+    inset 0 0 0 4px rgba(255, 255, 255, 0.96),
+    inset 0 0 0 5.5px rgba(126, 192, 255, 0.45);
+}
+
+@keyframes cloudDriftSlow {
+  0% {
+    transform: translate3d(-4%, 0, 0);
+  }
+  50% {
+    transform: translate3d(4%, -1.5%, 0);
+  }
+  100% {
+    transform: translate3d(-4%, 0, 0);
+  }
+}
+
+@keyframes cloudDriftReverse {
+  0% {
+    transform: translate3d(4%, 0, 0);
+  }
+  50% {
+    transform: translate3d(-4%, 1.5%, 0);
+  }
+  100% {
+    transform: translate3d(4%, 0, 0);
+  }
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes haloSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.06);
+  }
+}
+
+.animate-cloud-slow {
+  animation: cloudDriftSlow 24s ease-in-out infinite;
+}
+
+.animate-cloud-reverse {
+  animation: cloudDriftReverse 28s ease-in-out infinite;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 6.5s ease-in-out infinite;
+}
+
+.animate-halo-spin {
+  animation: haloSpin 48s linear infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 4.5s ease-in-out infinite;
+}
+
+.perspective-1400 {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cloud-slow,
+  .animate-cloud-reverse,
+  .animate-float-gentle,
+  .animate-halo-spin,
+  .animate-pulse-glow {
+    animation: none !important;
+  }
+}
