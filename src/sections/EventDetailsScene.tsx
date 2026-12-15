@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { CalendarPlus, Clock, MapPin, Navigation } from 'lucide-react';
 import { INVITATION_DATA } from '../data/invitationData';
 import { GoldenLotusDivider } from '../components/BotanicalOrnament';
+import { LuxuryWatch } from '../components/LuxuryWatch';
 import { MagneticButton } from '../components/MagneticButton';
 
 interface TimeLeft {
@@ -191,7 +192,7 @@ export const EventDetailsScene: React.FC = () => {
             </div>
           </motion.div>
 
-          {/* Card 2: Animated Clock */}
+          {/* Card 2: Realistic Luxury Watch */}
           <motion.div
             initial={{ opacity: 0, y: 26 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -204,41 +205,7 @@ export const EventDetailsScene: React.FC = () => {
                 Evening Celebration
               </span>
 
-              {/* Animated Luxury Royal Blue & White Clock SVG */}
-              <div className="mx-auto mt-6 flex h-36 w-36 items-center justify-center rounded-full border-4 border-[#0F3D8A]/25 bg-gradient-to-b from-[#EEF5FF] to-white shadow-inner">
-                <svg viewBox="0 0 100 100" className="h-28 w-28" aria-hidden="true">
-                  <circle cx="50" cy="50" r="44" stroke="#0F3D8A" strokeWidth="2.2" fill="none" />
-                  <circle cx="50" cy="50" r="39" stroke="#5B97F2" strokeWidth="1" strokeDasharray="2 4" fill="none" />
-                  {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg) => (
-                    <line
-                      key={deg}
-                      x1="50"
-                      y1="10"
-                      x2="50"
-                      y2="14"
-                      stroke="#0F3D8A"
-                      strokeWidth="1.8"
-                      transform={`rotate(${deg} 50 50)`}
-                    />
-                  ))}
-                  {/* Hour hand pointing to 6 */}
-                  <line x1="50" y1="50" x2="50" y2="74" stroke="#082356" strokeWidth="3.2" strokeLinecap="round" />
-                  {/* Sweeping minute hand */}
-                  <motion.line
-                    x1="50"
-                    y1="50"
-                    x2="50"
-                    y2="18"
-                    stroke="#2568CC"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    style={{ originX: '50px', originY: '50px' }}
-                    animate={{ rotate: [0, 360] }}
-                    transition={{ repeat: Infinity, duration: 24, ease: 'linear' }}
-                  />
-                  <circle cx="50" cy="50" r="3.5" fill="#0F3D8A" />
-                </svg>
-              </div>
+              <LuxuryWatch />
             </div>
 
             <div className="mt-6">
