@@ -48,15 +48,15 @@ export const SpiritualFamilySection: React.FC = () => {
             {/* Lord Buddha & Dr. Babasaheb Ambedkar Respectful Portraits */}
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-16">
               <div className="flex flex-col items-center">
-                <div className="h-28 w-28 sm:h-32 sm:w-32 overflow-hidden rounded-full border-2 border-[#D4AF37] bg-white p-0.5 ring-4 ring-[#CDE7FF] shadow-lg">
+                <div className="h-32 w-32 sm:h-40 sm:w-40">
                   <img
                     src={INVITATION_DATA.assets.buddha}
                     alt={t.family.buddhaCaption}
                     loading="lazy"
-                    className="h-full w-full rounded-full object-cover"
+                    className="h-full w-full object-contain drop-shadow-[0_10px_22px_rgba(15,64,148,0.18)]"
                   />
                 </div>
-                <p className="mt-3 font-mr-serif text-sm sm:text-base font-semibold text-[#0F4094]">
+                <p className="mt-2 font-mr-serif text-sm sm:text-base font-semibold text-[#0F4094]">
                   {t.family.buddhaCaption}
                 </p>
               </div>
@@ -77,15 +77,15 @@ export const SpiritualFamilySection: React.FC = () => {
               </div>
 
               <div className="flex flex-col items-center">
-                <div className="h-28 w-28 sm:h-32 sm:w-32 overflow-hidden rounded-full border-2 border-[#D4AF37] bg-white p-0.5 ring-4 ring-[#CDE7FF] shadow-lg">
+                <div className="h-32 w-32 sm:h-40 sm:w-40">
                   <img
                     src={INVITATION_DATA.assets.ambedkar}
                     alt={t.family.ambedkarCaption}
                     loading="lazy"
-                    className="h-full w-full rounded-full object-cover"
+                    className="h-full w-full object-contain drop-shadow-[0_10px_22px_rgba(15,64,148,0.18)]"
                   />
                 </div>
-                <p className="mt-3 font-mr-serif text-sm sm:text-base font-semibold text-[#0F4094]">
+                <p className="mt-2 font-mr-serif text-sm sm:text-base font-semibold text-[#0F4094]">
                   {t.family.ambedkarCaption}
                 </p>
               </div>

@@ -121,14 +121,13 @@ export const HeroScene: React.FC<HeroSceneProps> = ({ onEnterStory }) => {
                   aria-hidden="true"
                   className="absolute -inset-2.5 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.9)_0%,transparent_72%)] animate-pulse-glow"
                 />
-                <div className="relative h-20 w-20 sm:h-32 sm:w-32 md:h-36 md:w-36 overflow-hidden rounded-full border-2 border-[#D4AF37] bg-white p-0.5 ring-2 ring-[#7EC0FF]/70 shadow-[0_14px_32px_rgba(30,106,224,0.18)]">
+                <div className="relative h-24 w-24 sm:h-36 sm:w-36 md:h-40 md:w-40">
                   <img
                     src={INVITATION_DATA.assets.buddha}
                     alt={t.hero.buddhaAlt}
-                    className="h-full w-full rounded-full object-cover"
+                    className="h-full w-full object-contain drop-shadow-[0_12px_24px_rgba(15,64,148,0.22)]"
                   />
                 </div>
-                <WhiteBlueFloralCluster className="pointer-events-none absolute -bottom-4 -left-4 w-16 sm:w-24 opacity-95" />
               </div>
               <span className="mt-3 hidden sm:inline-block rounded-full bg-white/90 px-3 py-0.5 font-mr-sans text-xs font-semibold text-[#0F4094] shadow-sm border border-[#D2E9FF]">
                 {t.hero.buddhaName}
@@ -195,14 +194,13 @@ export const HeroScene: React.FC<HeroSceneProps> = ({ onEnterStory }) => {
                   aria-hidden="true"
                   className="absolute -inset-2.5 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.9)_0%,transparent_72%)] animate-pulse-glow"
                 />
-                <div className="relative h-20 w-20 sm:h-32 sm:w-32 md:h-36 md:w-36 overflow-hidden rounded-full border-2 border-[#D4AF37] bg-white p-0.5 ring-2 ring-[#7EC0FF]/70 shadow-[0_14px_32px_rgba(30,106,224,0.18)]">
+                <div className="relative h-24 w-24 sm:h-36 sm:w-36 md:h-40 md:w-40">
                   <img
                     src={INVITATION_DATA.assets.ambedkar}
                     alt={t.hero.ambedkarAlt}
-                    className="h-full w-full rounded-full object-cover"
+                    className="h-full w-full object-contain drop-shadow-[0_12px_24px_rgba(15,64,148,0.22)]"
                   />
                 </div>
-                <WhiteBlueFloralCluster flip className="pointer-events-none absolute -bottom-4 -right-4 w-16 sm:w-24 opacity-95" />
               </div>
               <span className="mt-3 hidden sm:inline-block rounded-full bg-white/90 px-3 py-0.5 font-mr-sans text-xs font-semibold text-[#0F4094] shadow-sm border border-[#D2E9FF]">
                 {t.hero.ambedkarName}
