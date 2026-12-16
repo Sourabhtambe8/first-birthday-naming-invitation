@@ -1,5 +1,5 @@
 import React from 'react';
-import { Music, Share2, VolumeX } from 'lucide-react';
+import { Music, VolumeX } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
@@ -17,28 +17,6 @@ export const FloatingHeader: React.FC<FloatingHeaderProps> = ({
   onNavigate,
 }) => {
   const { t } = useLanguage();
-
-  const handleShare = async () => {
-    const shareText = `${t.invitation.cardGreeting}\n${t.invitation.cardTitle}\n\n${t.invitation.verse}\n\n${t.invitation.dateText}\n${t.invitation.timeText}\n${t.invitation.venueLabel} ${t.invitation.venueLines.join(' ')}`;
-    const url = window.location.href;
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: t.invitation.cardTitle,
-          text: shareText,
-          url,
-        });
-        return;
-      } catch {
-        // User cancelled or fallback to WhatsApp
-      }
-    }
-    window.open(
-      `https://wa.me/?text=${encodeURIComponent(`${shareText}\n\n${t.header.whatsappShareFooter} ${url}`)}`,
-      '_blank',
-      'noopener,noreferrer'
-    );
-  };
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-2 px-2.5 py-3 sm:px-6 sm:py-4 pointer-events-none">
@@ -71,16 +49,6 @@ export const FloatingHeader: React.FC<FloatingHeaderProps> = ({
 
       <div className="pointer-events-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
         <LanguageSwitcher />
-
-        <button
-          type="button"
-          onClick={handleShare}
-          aria-label={t.header.shareAriaLabel}
-          className="flex cursor-pointer items-center gap-1.5 rounded-full border border-[#0F3D8A]/20 bg-white/90 p-2 sm:px-3.5 sm:py-1.5 text-xs font-semibold text-[#0F3D8A] shadow-md backdrop-blur-md transition hover:bg-[#0F3D8A] hover:text-white"
-        >
-          <Share2 className="h-3.5 w-3.5 shrink-0" />
-          <span className="hidden md:inline whitespace-nowrap">{t.header.shareLabel}</span>
-        </button>
 
         <button
           type="button"
