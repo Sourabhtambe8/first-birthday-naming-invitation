@@ -1,87 +1,178 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif-editorial: "Playfair Display", Georgia, serif;
-  --font-sans-editorial: "Inter", "Noto Sans Devanagari", system-ui, sans-serif;
-  --font-marathi: "Noto Sans Devanagari", "Inter", system-ui, sans-serif;
+  --font-devanagari-serif: "Noto Serif Devanagari", Georgia, serif;
+  --font-devanagari-sans: "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif;
+  --font-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
 
-  --color-baby-pink: #F6DCE5;
-  --color-soft-pink: #FBEAF0;
-  --color-ivory: #FFFDF8;
-  --color-pure-white: #FFFFFF;
-  --color-champagne: #D6B477;
-  --color-ink-primary: #49343D;
-  --color-ink-secondary: #806D75;
+  --color-royal-800: #0F4094;
+  --color-royal-700: #1554B8;
+  --color-royal-600: #1E6AE0;
+  --color-baby-400: #7EC0FF;
+  --color-baby-300: #A9D6FF;
+  --color-baby-200: #D2E9FF;
+  --color-baby-100: #EBF5FF;
+  --color-ivory: #FFFFFF;
 }
 
 @layer base {
   html {
     scroll-behavior: auto;
-    background-color: #FFFDF8;
-    color: #49343D;
-    font-family: var(--font-sans-editorial);
+    background-color: #f4faff;
+    color: #0e387a;
+    font-family: var(--font-devanagari-sans);
     overflow-x: hidden;
   }
 
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: #FFFDF8;
-    color: #49343D;
+    background: linear-gradient(180deg, #e5f2ff 0%, #f5faff 45%, #ffffff 100%);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
   }
 }
 
-.font-editorial {
-  font-family: var(--font-serif-editorial);
-}
-
-.font-body {
-  font-family: var(--font-sans-editorial);
-}
-
-.font-mr {
-  font-family: var(--font-marathi);
-  line-height: 1.65;
+.font-mr-serif {
+  font-family: var(--font-devanagari-serif);
+  line-height: 1.45;
   overflow-wrap: break-word;
 }
 
-.font-mr-heading {
-  font-family: var(--font-marathi);
-  line-height: 1.38;
+.font-mr-sans {
+  font-family: var(--font-devanagari-sans);
+  line-height: 1.6;
   overflow-wrap: break-word;
 }
 
-/* Soft studio feather mask for hero portrait blending seamlessly into pastel ivory */
-.portrait-soft-feather {
-  -webkit-mask-image: radial-gradient(ellipse 84% 88% at 50% 46%, #000000 66%, rgba(0, 0, 0, 0.72) 82%, transparent 100%);
-  mask-image: radial-gradient(ellipse 84% 88% at 50% 46%, #000000 66%, rgba(0, 0, 0, 0.72) 82%, transparent 100%);
+.font-en-display {
+  font-family: var(--font-display);
 }
 
-/* Subtle editorial frame shadow */
-.editorial-photo-shadow {
+.font-en-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-en-script {
+  font-family: var(--font-script);
+}
+
+/* Luminous Baby Blue to Royal Blue ribbon gradient */
+.bg-royal-ribbon {
+  background: linear-gradient(145deg, #2d7df0 0%, #1655bc 55%, #0f4094 100%);
+}
+
+/* Pearl white & baby-blue metallic sheen */
+.bg-pearl-metallic {
+  background: linear-gradient(135deg, #fffdf5 0%, #f5e3a3 48%, #d4af37 100%);
+}
+
+/* Airy Baby Blue, Pure White & Golden luxury double frame */
+.royal-double-frame {
+  position: relative;
+  border: 1.5px solid rgba(212, 175, 55, 0.58);
   box-shadow:
-    0 24px 60px -18px rgba(73, 52, 61, 0.14),
-    0 8px 22px -10px rgba(214, 180, 119, 0.18);
+    0 22px 55px -15px rgba(22, 85, 188, 0.16),
+    inset 0 0 0 4px rgba(255, 255, 255, 0.96),
+    inset 0 0 0 5.5px rgba(212, 175, 55, 0.38);
 }
 
-@keyframes gentleFloat {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
+@keyframes cloudDriftSlow {
+  0% {
+    transform: translate3d(-4%, 0, 0);
   }
   50% {
-    transform: translate3d(0, -6px, 0);
+    transform: translate3d(4%, -1.5%, 0);
+  }
+  100% {
+    transform: translate3d(-4%, 0, 0);
   }
 }
 
-.animate-gentle-float {
-  animation: gentleFloat 6s ease-in-out infinite;
+@keyframes cloudDriftReverse {
+  0% {
+    transform: translate3d(4%, 0, 0);
+  }
+  50% {
+    transform: translate3d(-4%, 1.5%, 0);
+  }
+  100% {
+    transform: translate3d(4%, 0, 0);
+  }
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes haloSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.06);
+  }
+}
+
+.animate-cloud-slow {
+  animation: cloudDriftSlow 24s ease-in-out infinite;
+}
+
+.animate-cloud-reverse {
+  animation: cloudDriftReverse 28s ease-in-out infinite;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 6.5s ease-in-out infinite;
+}
+
+.animate-halo-spin {
+  animation: haloSpin 48s linear infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 4.5s ease-in-out infinite;
+}
+
+.perspective-1400 {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-gentle-float {
+  .animate-cloud-slow,
+  .animate-cloud-reverse,
+  .animate-float-gentle,
+  .animate-halo-spin,
+  .animate-pulse-glow {
     animation: none !important;
   }
 }

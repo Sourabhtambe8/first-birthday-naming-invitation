@@ -5,12 +5,13 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { MotionConfig } from 'framer-motion';
 import { AtmosphereCanvas } from './components/AtmosphereCanvas';
 import { FloatingHeader } from './components/FloatingHeader';
-import { HeroSection } from './sections/HeroSection';
-import { PrincessIntroSection } from './sections/PrincessIntroSection';
-import { TwoCelebrationsSection } from './sections/TwoCelebrationsSection';
-import { EventDetailsSection } from './sections/EventDetailsSection';
-import { BabyMemoriesSection } from './sections/BabyMemoriesSection';
-import { ClosingInvitationSection } from './sections/ClosingInvitationSection';
+import { HeroScene } from './sections/HeroScene';
+import { StoryScene } from './sections/StoryScene';
+import { PrincessShowcaseScene } from './sections/PrincessShowcaseScene';
+import { GrandInvitationScene } from './sections/GrandInvitationScene';
+import { EventDetailsScene } from './sections/EventDetailsScene';
+import { SpiritualFamilySection } from './sections/SpiritualFamilySection';
+import { ClosingScene } from './sections/ClosingScene';
 import { ambientPlayer } from './utils/ambientAudio';
 import { useLanguage } from './i18n/LanguageProvider';
 
@@ -18,15 +19,21 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function App() {
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+  const [showCurtain, setShowCurtain] = useState(true);
   const lenisRef = useRef<Lenis | null>(null);
-  const { isSwitching } = useLanguage();
+  const { t, isSwitching } = useLanguage();
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setShowCurtain(false), 950);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.25,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
@@ -63,8 +70,28 @@ export function App() {
     }
   };
 
+  const handleEnterStory = () => {
+    handleNavigate('story');
+  };
+
   return (
     <MotionConfig reducedMotion="user">
+      {/* Brief Luminous Baby Blue & White Page-Loading Curtain */}
+      {showCurtain && (
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-b from-[#CBE5FF] via-[#EAF4FF] to-[#FFFFFF] text-[#0F4094] transition-opacity duration-700"
+        >
+          <div className="h-14 w-14 rounded-full border-2 border-[#7EC0FF] border-t-[#1554B8] animate-spin shadow-[0_0_24px_rgba(126,192,255,0.45)]" />
+          <p className="mt-4 font-mr-serif text-xl font-bold text-[#0F4094]">
+            {t.curtain.greeting}
+          </p>
+          <p className="mt-1 font-en-editorial italic text-sm text-[#1E6AE0]">
+            {t.curtain.loading}
+          </p>
+        </div>
+      )}
+
       <AtmosphereCanvas />
 
       <FloatingHeader
@@ -79,14 +106,15 @@ export function App() {
         }`}
       >
         <main>
-          <HeroSection onScrollDown={() => handleNavigate('princess')} />
-          <PrincessIntroSection />
-          <TwoCelebrationsSection />
-          <EventDetailsSection />
-          <BabyMemoriesSection />
+          <HeroScene onEnterStory={handleEnterStory} />
+          <StoryScene />
+          <PrincessShowcaseScene />
+          <GrandInvitationScene />
+          <EventDetailsScene />
+          <SpiritualFamilySection />
         </main>
 
-        <ClosingInvitationSection />
+        <ClosingScene />
       </div>
     </MotionConfig>
   );
