@@ -88,7 +88,7 @@ export const INVITATION_DATA = {
     buddha: './images/buddha-medallion.png',
     ambedkar: './images/ambedkar-medallion.png',
     babyHero: './images/baby-card-portrait.png',
-    stupa: './images/stupa-banner.png',
+    stupa: './images/stupa-banner.jpg',
     originalCard: './images/invitation-original.jpeg',
     babyCake10m: './images/baby-cake-10m.jpeg',
     babyCrawling: './images/baby-crawling.jpeg',

@@ -91,13 +91,13 @@ export const SpiritualFamilySection: React.FC = () => {
               </div>
             </div>
 
-            {/* Chaitya / Stupa Artwork */}
-            <div className="mx-auto mt-8 max-w-sm">
+            {/* Chaitya / Stupa Artwork — Full Container Responsive Stretch */}
+            <div className="-mx-7 -mb-7 sm:-mx-12 sm:-mb-12 mt-8 sm:mt-10 overflow-hidden rounded-b-[30px]">
               <img
                 src={INVITATION_DATA.assets.stupa}
                 alt={t.family.stupaAlt}
                 loading="lazy"
-                className="mx-auto h-auto w-full opacity-95 mix-blend-multiply"
+                className="block w-full h-auto opacity-95 mix-blend-multiply"
               />
             </div>
           </div>
