@@ -64,7 +64,7 @@ export const INVITATION_DATA = {
   grandparentsLeft: ['स्वप्नील पांडुरंग जाधव', 'स्वप्नाली स्वप्नील जाधव'],
   grandparentsRight: ['संदीप भगुराम तांबे', 'स्वाती संदीप तांबे'],
   littleInviterLabel: 'चिमुकली निमंत्रक:',
-  littleInviterName: 'शिवन्या चौगुले (परी)',
+  littleInviterName: 'शिवन्या मिलिंद चौगुले',
   bhanteTitle: 'भंते',
   bhanteName: 'Rev. K. Lokananda Thero',
   contactsTitle: 'संपर्क:',
