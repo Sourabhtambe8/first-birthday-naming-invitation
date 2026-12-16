@@ -107,6 +107,12 @@ export interface TranslationDictionary {
     eyebrow: string;
     heading: string;
     subtitle: string;
+    sequenceLabel: string;
+    scrollHint: string;
+    zoomLabel: string;
+    kineticEyebrow: string;
+    kineticHeading: string;
+    kineticHint: string;
     closeAria: string;
     prevAria: string;
     nextAria: string;
@@ -248,7 +254,13 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     memories: {
       eyebrow: 'पहिल्या वर्षाचा प्रवास',
       heading: 'तिच्या आठवणींचा अनमोल अल्बम',
-      subtitle: 'प्रत्येक महिन्याचा एक गोड टप्पा — फोटो मोठा पाहण्यासाठी क्लिक करा.',
+      subtitle: 'प्रत्येक महिन्याचा एक गोड टप्पा — स्क्रोल करा किंवा स्लायडर फिरवा.',
+      sequenceLabel: 'महिनानिहाय स्क्रोल प्रवास',
+      scrollHint: 'स्क्रोल करत रहा — पुढचा महिना उलगडेल',
+      zoomLabel: 'मोठा फोटो पहा',
+      kineticEyebrow: '३डी पॅरॅलॅक्स व कायनेटिक स्लायडर',
+      kineticHeading: 'आठवणींचा ३डी झोका',
+      kineticHint: 'स्वाईप करा, ड्रॅग करा किंवा खालील टप्प्यावर क्लिक करा',
       closeAria: 'बंद करा',
       prevAria: 'मागील फोटो',
       nextAria: 'पुढील फोटो',
@@ -444,7 +456,13 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     memories: {
       eyebrow: 'A Journey Through Her First Year',
       heading: 'Baby Memories',
-      subtitle: 'Cherished moments from month to month — tap any photograph to view in full.',
+      subtitle: 'Cherished moments from month to month — scroll the timeline or glide the 3D deck.',
+      sequenceLabel: 'Scroll-Driven Timeline',
+      scrollHint: 'Keep scrolling to reveal the next month',
+      zoomLabel: 'View Full Photo',
+      kineticEyebrow: '3D Parallax & Kinetic Slider',
+      kineticHeading: 'Interactive 3D Memory Deck',
+      kineticHint: 'Drag, swipe, or tap any milestone pill to glide through her photos',
       closeAria: 'Close gallery',
       prevAria: 'Previous photograph',
       nextAria: 'Next photograph',
