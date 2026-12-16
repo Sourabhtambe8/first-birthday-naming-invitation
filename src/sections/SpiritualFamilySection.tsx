@@ -24,7 +24,7 @@ export const SpiritualFamilySection: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.85 }}
-          className="royal-double-frame relative overflow-hidden rounded-[32px] bg-gradient-to-b from-[#FFFFFF] to-[#F4FAFF] p-7 sm:p-12 text-center shadow-[0_26px_60px_-18px_rgba(22,85,188,0.18)]"
+          className="relative overflow-hidden rounded-[32px] bg-gradient-to-b from-[#FFFFFF] to-[#F4FAFF] p-7 sm:p-12 text-center shadow-[0_26px_60px_-18px_rgba(22,85,188,0.18)]"
         >
           <div
             aria-hidden="true"
@@ -91,13 +91,13 @@ export const SpiritualFamilySection: React.FC = () => {
               </div>
             </div>
 
-            {/* Chaitya / Stupa Artwork — Full Container Responsive Stretch */}
-            <div className="-mx-7 -mb-7 sm:-mx-12 sm:-mb-12 mt-8 sm:mt-10 overflow-hidden rounded-b-[30px]">
+            {/* Chaitya / Stupa Artwork — Transparent Cutout, Borderless, Full Responsive Width */}
+            <div className="-mx-7 -mb-7 sm:-mx-12 sm:-mb-12 mt-8 sm:mt-10 overflow-hidden">
               <img
                 src={INVITATION_DATA.assets.stupa}
                 alt={t.family.stupaAlt}
                 loading="lazy"
-                className="block w-full h-auto opacity-95 mix-blend-multiply"
+                className="block w-full h-auto"
               />
             </div>
           </div>
