@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { MotionConfig } from 'framer-motion';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { AtmosphereCanvas } from './components/AtmosphereCanvas';
+import { CinematicPreloader } from './components/CinematicPreloader';
 import { FloatingHeader } from './components/FloatingHeader';
 import { InvitationLightboxModal } from './components/InvitationLightboxModal';
 import { HeroScene } from './sections/HeroScene';
@@ -23,11 +24,10 @@ export function App() {
   const [showCurtain, setShowCurtain] = useState(true);
   const [isInvitationViewerOpen, setIsInvitationViewerOpen] = useState(false);
   const lenisRef = useRef<Lenis | null>(null);
-  const { t, isSwitching } = useLanguage();
+  const { isSwitching } = useLanguage();
 
-  useEffect(() => {
-    const timer = window.setTimeout(() => setShowCurtain(false), 950);
-    return () => window.clearTimeout(timer);
+  const handlePreloaderComplete = useCallback(() => {
+    setShowCurtain(false);
   }, []);
 
   useEffect(() => {
@@ -83,21 +83,12 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      {/* Brief Luminous Baby Blue & White Page-Loading Curtain */}
-      {showCurtain && (
-        <div
-          aria-hidden="true"
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-b from-[#CBE5FF] via-[#EAF4FF] to-[#FFFFFF] text-[#0F4094] transition-opacity duration-700"
-        >
-          <div className="h-14 w-14 rounded-full border-2 border-[#7EC0FF] border-t-[#1554B8] animate-spin shadow-[0_0_24px_rgba(126,192,255,0.45)]" />
-          <p className="mt-4 font-mr-serif text-xl font-bold text-[#0F4094]">
-            {t.curtain.greeting}
-          </p>
-          <p className="mt-1 font-en-editorial italic text-sm text-[#1E6AE0]">
-            {t.curtain.loading}
-          </p>
-        </div>
-      )}
+      {/* Luxury Golden Lotus & Royal-Blue Cinematic Preloader */}
+      <AnimatePresence>
+        {showCurtain && (
+          <CinematicPreloader key="cinematic-preloader" onComplete={handlePreloaderComplete} />
+        )}
+      </AnimatePresence>
 
       <AtmosphereCanvas />
       <div aria-hidden="true" className="paper-grain-global pointer-events-none fixed inset-0 z-25" />
@@ -114,7 +105,10 @@ export function App() {
         }`}
       >
         <main>
-          <HeroScene onEnterStory={() => setIsInvitationViewerOpen(true)} />
+          <HeroScene
+            ready={!showCurtain}
+            onEnterStory={() => setIsInvitationViewerOpen(true)}
+          />
           <StoryScene />
           <PrincessShowcaseScene />
           <GrandInvitationScene onOpenOriginal={() => setIsInvitationViewerOpen(true)} />

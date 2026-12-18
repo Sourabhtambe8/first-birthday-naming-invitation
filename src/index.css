@@ -228,12 +228,43 @@
   backface-visibility: hidden;
 }
 
+@keyframes goldLightSweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+.cta-gold-sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 246, 204, 0.42) 50%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.cta-gold-sheen:hover::before {
+  animation: goldLightSweep 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-cloud-slow,
   .animate-cloud-reverse,
   .animate-float-gentle,
   .animate-halo-spin,
   .animate-pulse-glow {
+    animation: none !important;
+  }
+  .cta-gold-sheen:hover::before {
     animation: none !important;
   }
 }

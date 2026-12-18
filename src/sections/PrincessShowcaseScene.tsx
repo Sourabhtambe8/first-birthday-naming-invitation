@@ -4,6 +4,7 @@ import { Cake, ChevronLeft, ChevronRight, Expand, Sparkles, Star, X } from 'luci
 import { GalleryPhoto, INVITATION_DATA } from '../data/invitationData';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { GoldenLotusDivider, WhiteBlueFloralCluster } from '../components/BotanicalOrnament';
+import { TiltCard } from '../components/TiltCard';
 
 const ALL_GALLERY = INVITATION_DATA.gallery;
 
@@ -81,44 +82,46 @@ export const PrincessShowcaseScene: React.FC = () => {
       />
 
       <div className="relative z-10 mx-auto max-w-6xl">
-        {/* Scene 03: Central Portrait Showcase */}
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        {/* Scene 03: Sticky Split Central Portrait Showcase */}
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
           {/* Central Spotlight Portrait */}
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.85 }}
-            className="lg:col-span-6 flex justify-center"
+            initial={{ opacity: 0, y: 28, clipPath: 'inset(12% 10% 12% 10% round 140px)' }}
+            whileInView={{ opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0% round 28px)' }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-6 lg:sticky lg:top-24 flex justify-center"
           >
             <div className="relative max-w-sm w-full">
               <div
                 aria-hidden="true"
                 className="absolute -inset-6 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.95)_0%,rgba(245,227,163,0.45)_45%,transparent_74%)] blur-xl animate-pulse-glow"
               />
-              <button
-                type="button"
-                onClick={() => setSelectedIndex(10)}
-                className="group relative block w-full cursor-pointer text-left"
-                aria-label={t.showcase.portraitAria}
-              >
-                <div className="royal-double-frame overflow-hidden rounded-t-[190px] rounded-b-[34px] bg-white p-2.5 shadow-[0_28px_65px_-14px_rgba(22,85,188,0.22)]">
-                  <div className="relative aspect-[3/4] w-full overflow-hidden rounded-t-[180px] rounded-b-[26px]">
-                    <img
-                      src={INVITATION_DATA.assets.babyCloseupHat}
-                      alt={t.showcase.portraitAlt}
-                      loading="lazy"
-                      className="h-full w-full object-cover object-[50%_35%] transition-transform duration-700 group-hover:scale-[1.04]"
-                    />
-                    <span className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-full border border-[#E5C358] bg-[#1554B8]/92 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm opacity-95 transition group-hover:bg-[#0F4094]">
-                      <Expand className="h-3.5 w-3.5 text-[#F5E3A3]" />
-                      {t.showcase.zoomLabel}
-                    </span>
+              <TiltCard maxTilt={5} className="rounded-t-[190px] rounded-b-[34px]">
+                <button
+                  type="button"
+                  onClick={() => setSelectedIndex(10)}
+                  className="group relative block w-full cursor-pointer text-left"
+                  aria-label={t.showcase.portraitAria}
+                >
+                  <div className="royal-double-frame overflow-hidden rounded-t-[190px] rounded-b-[34px] bg-white p-2.5 shadow-[0_28px_65px_-14px_rgba(22,85,188,0.22)]">
+                    <div className="relative aspect-[3/4] w-full overflow-hidden rounded-t-[180px] rounded-b-[26px]">
+                      <img
+                        src={INVITATION_DATA.assets.babyCloseupHat}
+                        alt={t.showcase.portraitAlt}
+                        loading="lazy"
+                        className="h-full w-full object-cover object-[50%_35%] transition-transform duration-700 group-hover:scale-[1.04]"
+                      />
+                      <span className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-full border border-[#E5C358] bg-[#1554B8]/92 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm opacity-95 transition group-hover:bg-[#0F4094]">
+                        <Expand className="h-3.5 w-3.5 text-[#F5E3A3]" />
+                        {t.showcase.zoomLabel}
+                      </span>
+                    </div>
                   </div>
-                </div>
-                <WhiteBlueFloralCluster className="pointer-events-none absolute -bottom-7 -left-7 w-28" />
-                <WhiteBlueFloralCluster flip className="pointer-events-none absolute -top-5 -right-7 w-24" />
-              </button>
+                  <WhiteBlueFloralCluster className="pointer-events-none absolute -bottom-7 -left-7 w-28" />
+                  <WhiteBlueFloralCluster flip className="pointer-events-none absolute -top-5 -right-7 w-24" />
+                </button>
+              </TiltCard>
             </div>
           </motion.div>
 
@@ -314,15 +317,14 @@ export const PrincessShowcaseScene: React.FC = () => {
             {t.showcase.celebrations.map((item, idx) => {
               const Icon = idx === 0 ? Cake : Star;
               return (
-                <motion.article
-                  key={item.id}
-                  initial={{ opacity: 0, y: 28 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.75, delay: idx * 0.15 }}
-                  whileHover={{ y: -6 }}
-                  className="royal-double-frame group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-[#FFFFFF] via-[#F7FBFF] to-[#EBF5FF] p-8 sm:p-10 text-[#0F4094] shadow-[0_22px_55px_-16px_rgba(22,85,188,0.18)] transition-shadow"
-                >
+                <TiltCard key={item.id} maxTilt={4} className="rounded-3xl">
+                  <motion.article
+                    initial={{ opacity: 0, y: 28, scale: 0.97 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{ duration: 0.75, delay: idx * 0.15, ease: [0.22, 1, 0.36, 1] }}
+                    className="royal-double-frame group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-[#FFFFFF] via-[#F7FBFF] to-[#EBF5FF] p-8 sm:p-10 text-[#0F4094] shadow-[0_22px_55px_-16px_rgba(22,85,188,0.18)] transition-shadow hover:shadow-[0_28px_65px_-14px_rgba(22,85,188,0.26)]"
+                  >
                   <div>
                     <div
                       aria-hidden="true"
@@ -354,6 +356,7 @@ export const PrincessShowcaseScene: React.FC = () => {
                     <span>{item.tagline}</span>
                   </div>
                 </motion.article>
+                </TiltCard>
               );
             })}
           </div>

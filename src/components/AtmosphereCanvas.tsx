@@ -7,9 +7,10 @@ interface AmbientPetal {
   vy: number;
   size: number;
   alpha: number;
-  kind: 'white-petal' | 'baby-spark';
+  kind: 'white-petal' | 'baby-spark' | 'gold-mote';
   angle: number;
   spin: number;
+  depth: number;
 }
 
 interface FloatingBalloon {
@@ -42,6 +43,7 @@ interface SmokePuff {
 
 export const AtmosphereCanvas: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const cursorGlowRef = useRef<HTMLDivElement | null>(null);
   const cursorRingRef = useRef<HTMLDivElement | null>(null);
   const cursorCoreRef = useRef<HTMLDivElement | null>(null);
   const [hasFinePointer, setHasFinePointer] = useState(false);
@@ -60,20 +62,27 @@ export const AtmosphereCanvas: React.FC = () => {
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
-    const isMobile = width < 768;
-    const petalCount = isMobile ? 16 : 30;
-    const ambientBalloonCount = isMobile ? 6 : 11;
+    const isMobile = width < 768 || !finePointer;
+    const petalCount = isMobile ? 14 : 32;
+    const ambientBalloonCount = isMobile ? 5 : 10;
 
-    const petals: AmbientPetal[] = Array.from({ length: petalCount }, () => ({
+    const pickKind = (index: number): AmbientPetal['kind'] => {
+      if (index % 3 === 0) return 'gold-mote';
+      if (index % 3 === 1) return 'white-petal';
+      return 'baby-spark';
+    };
+
+    const petals: AmbientPetal[] = Array.from({ length: petalCount }, (_, idx) => ({
       x: Math.random() * width,
       y: Math.random() * height,
       vx: (Math.random() - 0.5) * 0.22,
-      vy: -0.15 - Math.random() * 0.28,
-      size: 2.2 + Math.random() * 4.2,
-      alpha: 0.28 + Math.random() * 0.42,
-      kind: Math.random() > 0.45 ? 'white-petal' : 'baby-spark',
+      vy: -0.14 - Math.random() * 0.28,
+      size: 2.2 + Math.random() * 4,
+      alpha: 0.3 + Math.random() * 0.45,
+      kind: pickKind(idx),
       angle: Math.random() * Math.PI * 2,
       spin: (Math.random() - 0.5) * 0.015,
+      depth: 0.65 + Math.random() * 0.75,
     }));
 
     const palettes: FloatingBalloon['palette'][] = ['baby-blue', 'pearl-white', 'royal-sky'];
@@ -82,8 +91,8 @@ export const AtmosphereCanvas: React.FC = () => {
       x: Math.random() * width,
       y: height + Math.random() * height * 0.6,
       vx: (Math.random() - 0.5) * 0.16,
-      vy: -(0.35 + Math.random() * 0.45),
-      radius: isMobile ? 13 + Math.random() * 8 : 16 + Math.random() * 11,
+      vy: -(0.35 + Math.random() * 0.42),
+      radius: isMobile ? 13 + Math.random() * 7 : 15 + Math.random() * 10,
       swayPhase: Math.random() * Math.PI * 2,
       swaySpeed: 0.015 + Math.random() * 0.014,
       palette: palettes[i % palettes.length],
@@ -97,41 +106,41 @@ export const AtmosphereCanvas: React.FC = () => {
     let targetY = -200;
     let ringX = -200;
     let ringY = -200;
+    let glowX = -200;
+    let glowY = -200;
     let lastSpawnX = -200;
     let lastSpawnY = -200;
     let moveCounter = 0;
     let isPointerInside = false;
 
     const spawnSmokeAndBalloons = (x: number, y: number, dx: number, dy: number) => {
-      if (smokePuffs.length > 85) {
+      if (smokePuffs.length > 72) {
         smokePuffs.splice(0, 6);
       }
 
-      // Soft baby-blue & white fading smoke puffs
       for (let i = 0; i < 2; i++) {
         smokePuffs.push({
           x: x + (Math.random() - 0.5) * 10,
           y: y + (Math.random() - 0.5) * 10,
-          vx: dx * 0.06 + (Math.random() - 0.5) * 0.45,
-          vy: dy * 0.06 - 0.4 - Math.random() * 0.5,
-          radius: 10 + Math.random() * 8,
-          maxRadius: 38 + Math.random() * 24,
+          vx: dx * 0.05 + (Math.random() - 0.5) * 0.42,
+          vy: dy * 0.05 - 0.38 - Math.random() * 0.46,
+          radius: 10 + Math.random() * 7,
+          maxRadius: 36 + Math.random() * 22,
           life: 1,
-          decay: 0.018 + Math.random() * 0.012,
+          decay: 0.02 + Math.random() * 0.012,
           tone: i % 2 === 0 ? 'baby-blue' : 'white',
           rotation: Math.random() * Math.PI * 2,
           spin: (Math.random() - 0.5) * 0.02,
         });
       }
 
-      // Periodically release a small buoyant flying balloon from cursor smoke
       moveCounter += 1;
-      if (moveCounter % 9 === 0 && balloons.length < 28) {
+      if (moveCounter % 10 === 0 && balloons.length < 24) {
         balloons.push({
           x: x + (Math.random() - 0.5) * 18,
           y: y - 4,
-          vx: (Math.random() - 0.5) * 0.45,
-          vy: -(0.95 + Math.random() * 0.65),
+          vx: (Math.random() - 0.5) * 0.42,
+          vy: -(0.92 + Math.random() * 0.6),
           radius: 9 + Math.random() * 6,
           swayPhase: Math.random() * Math.PI * 2,
           swaySpeed: 0.04,
@@ -144,7 +153,7 @@ export const AtmosphereCanvas: React.FC = () => {
     };
 
     const drawBalloon = (b: FloatingBalloon) => {
-      const alpha = b.isCursorSpawn ? Math.max(0, b.life * 0.85) : 0.72;
+      const alpha = b.isCursorSpawn ? Math.max(0, b.life * 0.85) : 0.7;
       if (alpha <= 0.01) return;
 
       const rx = b.radius * 0.84;
@@ -154,15 +163,19 @@ export const AtmosphereCanvas: React.FC = () => {
       ctx.translate(b.x, b.y);
       ctx.globalAlpha = alpha;
 
-      // Delicate curved string
       ctx.beginPath();
       ctx.moveTo(0, ry + 2);
-      ctx.quadraticCurveTo(Math.sin(b.swayPhase) * 6, ry + b.radius * 0.85, Math.sin(b.swayPhase + 1) * 4, ry + b.radius * 1.7);
-      ctx.strokeStyle = b.palette === 'pearl-white' ? 'rgba(22, 85, 188, 0.35)' : 'rgba(255, 255, 255, 0.75)';
+      ctx.quadraticCurveTo(
+        Math.sin(b.swayPhase) * 6,
+        ry + b.radius * 0.85,
+        Math.sin(b.swayPhase + 1) * 4,
+        ry + b.radius * 1.7
+      );
+      ctx.strokeStyle =
+        b.palette === 'pearl-white' ? 'rgba(22, 85, 188, 0.32)' : 'rgba(255, 255, 255, 0.72)';
       ctx.lineWidth = 1;
       ctx.stroke();
 
-      // Glossy radial balloon body
       const grad = ctx.createRadialGradient(-rx * 0.32, -ry * 0.32, rx * 0.12, 0, 0, ry * 1.1);
       if (b.palette === 'baby-blue') {
         grad.addColorStop(0, '#FFFFFF');
@@ -179,13 +192,10 @@ export const AtmosphereCanvas: React.FC = () => {
       }
 
       ctx.fillStyle = grad;
-      ctx.shadowColor = 'rgba(22, 85, 188, 0.18)';
-      ctx.shadowBlur = 10;
       ctx.beginPath();
       ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Tiny balloon knot
       ctx.beginPath();
       ctx.moveTo(-2.5, ry + 2.5);
       ctx.lineTo(2.5, ry + 2.5);
@@ -193,7 +203,6 @@ export const AtmosphereCanvas: React.FC = () => {
       ctx.closePath();
       ctx.fill();
 
-      // Specular glossy highlight
       ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
       ctx.beginPath();
       ctx.ellipse(-rx * 0.35, -ry * 0.36, rx * 0.18, ry * 0.28, -0.45, 0, Math.PI * 2);
@@ -216,7 +225,7 @@ export const AtmosphereCanvas: React.FC = () => {
       targetY = e.clientY;
 
       const dist = Math.hypot(e.clientX - lastSpawnX, e.clientY - lastSpawnY);
-      if (dist > 8) {
+      if (dist > 10) {
         spawnSmokeAndBalloons(e.clientX, e.clientY, dx, dy);
         lastSpawnX = e.clientX;
         lastSpawnY = e.clientY;
@@ -228,27 +237,49 @@ export const AtmosphereCanvas: React.FC = () => {
     };
 
     window.addEventListener('resize', onResize, { passive: true });
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    window.addEventListener('pointerleave', onPointerLeave, { passive: true });
+    if (finePointer) {
+      window.addEventListener('pointermove', onPointerMove, { passive: true });
+      window.addEventListener('pointerleave', onPointerLeave, { passive: true });
+    }
 
     const render = () => {
+      if (document.hidden) {
+        animId = window.requestAnimationFrame(render);
+        return;
+      }
+
       ctx.clearRect(0, 0, width, height);
 
-      if (finePointer && cursorRingRef.current && cursorCoreRef.current) {
+      if (finePointer && cursorRingRef.current && cursorCoreRef.current && cursorGlowRef.current) {
         ringX += (targetX - ringX) * 0.18;
         ringY += (targetY - ringY) * 0.18;
+        glowX += (targetX - glowX) * 0.1;
+        glowY += (targetY - glowY) * 0.1;
         const opacity = isPointerInside ? '1' : '0';
         cursorRingRef.current.style.opacity = opacity;
         cursorCoreRef.current.style.opacity = opacity;
+        cursorGlowRef.current.style.opacity = isPointerInside ? '0.85' : '0';
         cursorRingRef.current.style.transform = `translate3d(${ringX - 18}px, ${ringY - 18}px, 0)`;
         cursorCoreRef.current.style.transform = `translate3d(${targetX - 4}px, ${targetY - 4}px, 0)`;
+        cursorGlowRef.current.style.transform = `translate3d(${glowX - 96}px, ${glowY - 96}px, 0)`;
       }
 
-      // Draw gentle floating petals & sparks
+      // Gentle floating lotus petals, baby sparks & warm golden motes (with subtle desktop cursor scatter)
       for (const p of petals) {
-        p.x += p.vx + Math.sin(p.angle) * 0.12;
-        p.y += p.vy;
+        p.x += (p.vx + Math.sin(p.angle) * 0.12) * p.depth;
+        p.y += p.vy * p.depth;
         p.angle += p.spin;
+
+        if (finePointer && isPointerInside) {
+          const dx = p.x - targetX;
+          const dy = p.y - targetY;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 1 && dist < 110) {
+            const push = ((110 - dist) / 110) * 0.55;
+            p.x += (dx / dist) * push;
+            p.y += (dy / dist) * push;
+          }
+        }
 
         if (p.y < -20) {
           p.y = height + 20;
@@ -263,59 +294,60 @@ export const AtmosphereCanvas: React.FC = () => {
         ctx.globalAlpha = p.alpha;
         if (p.kind === 'white-petal') {
           ctx.fillStyle = '#FFFFFF';
-          ctx.shadowColor = 'rgba(74, 150, 245, 0.25)';
-          ctx.shadowBlur = 6;
           ctx.beginPath();
           ctx.ellipse(0, 0, p.size * 0.58, p.size, 0, 0, Math.PI * 2);
           ctx.fill();
+        } else if (p.kind === 'gold-mote') {
+          ctx.fillStyle = '#F5D77F';
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size * 0.52, 0, Math.PI * 2);
+          ctx.fill();
         } else {
           ctx.fillStyle = '#7EC0FF';
-          ctx.shadowColor = 'rgba(126, 192, 255, 0.6)';
-          ctx.shadowBlur = 7;
           ctx.beginPath();
-          ctx.arc(0, 0, p.size * 0.6, 0, Math.PI * 2);
+          ctx.arc(0, 0, p.size * 0.58, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.restore();
       }
 
-      // Draw smooth fading smoke trail behind cursor
-      for (let i = smokePuffs.length - 1; i >= 0; i--) {
-        const s = smokePuffs[i];
-        s.x += s.vx + Math.sin(s.rotation) * 0.22;
-        s.y += s.vy;
-        s.vx *= 0.985;
-        s.vy *= 0.99;
-        s.rotation += s.spin;
-        s.radius += (s.maxRadius - s.radius) * 0.05;
-        s.life -= s.decay;
+      if (finePointer) {
+        for (let i = smokePuffs.length - 1; i >= 0; i--) {
+          const s = smokePuffs[i];
+          s.x += s.vx + Math.sin(s.rotation) * 0.22;
+          s.y += s.vy;
+          s.vx *= 0.985;
+          s.vy *= 0.99;
+          s.rotation += s.spin;
+          s.radius += (s.maxRadius - s.radius) * 0.05;
+          s.life -= s.decay;
 
-        if (s.life <= 0) {
-          smokePuffs.splice(i, 1);
-          continue;
+          if (s.life <= 0) {
+            smokePuffs.splice(i, 1);
+            continue;
+          }
+
+          const fade = s.life * s.life;
+          const grad = ctx.createRadialGradient(s.x, s.y, s.radius * 0.08, s.x, s.y, s.radius);
+          if (s.tone === 'baby-blue') {
+            grad.addColorStop(0, `rgba(115, 186, 255, ${0.35 * fade})`);
+            grad.addColorStop(0.55, `rgba(173, 217, 255, ${0.16 * fade})`);
+            grad.addColorStop(1, 'rgba(115, 186, 255, 0)');
+          } else {
+            grad.addColorStop(0, `rgba(255, 255, 255, ${0.62 * fade})`);
+            grad.addColorStop(0.55, `rgba(235, 246, 255, ${0.26 * fade})`);
+            grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          }
+
+          ctx.save();
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
         }
-
-        const fade = s.life * s.life; // smooth quadratic fade-out
-        const grad = ctx.createRadialGradient(s.x, s.y, s.radius * 0.08, s.x, s.y, s.radius);
-        if (s.tone === 'baby-blue') {
-          grad.addColorStop(0, `rgba(115, 186, 255, ${0.38 * fade})`);
-          grad.addColorStop(0.55, `rgba(173, 217, 255, ${0.18 * fade})`);
-          grad.addColorStop(1, 'rgba(115, 186, 255, 0)');
-        } else {
-          grad.addColorStop(0, `rgba(255, 255, 255, ${0.65 * fade})`);
-          grad.addColorStop(0.55, `rgba(235, 246, 255, ${0.28 * fade})`);
-          grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-        }
-
-        ctx.save();
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
       }
 
-      // Update & draw flying baby-blue & white balloons
       for (let i = balloons.length - 1; i >= 0; i--) {
         const b = balloons[i];
         b.swayPhase += b.swaySpeed;
@@ -323,7 +355,7 @@ export const AtmosphereCanvas: React.FC = () => {
         b.y += b.vy;
 
         if (b.isCursorSpawn) {
-          b.life -= 0.0085;
+          b.life -= 0.009;
           if (b.life <= 0 || b.y < -60) {
             balloons.splice(i, 1);
             continue;
@@ -344,8 +376,10 @@ export const AtmosphereCanvas: React.FC = () => {
     return () => {
       window.cancelAnimationFrame(animId);
       window.removeEventListener('resize', onResize);
-      window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerleave', onPointerLeave);
+      if (finePointer) {
+        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('pointerleave', onPointerLeave);
+      }
     };
   }, []);
 
@@ -358,10 +392,16 @@ export const AtmosphereCanvas: React.FC = () => {
       />
       {hasFinePointer && (
         <>
+          {/* Soft cursor-following golden ambient aura */}
+          <div
+            ref={cursorGlowRef}
+            aria-hidden="true"
+            className="pointer-events-none fixed top-0 left-0 z-40 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(245,227,163,0.22)_0%,rgba(126,192,255,0.1)_48%,transparent_72%)] blur-xl transition-opacity duration-300 opacity-0"
+          />
           <div
             ref={cursorRingRef}
             aria-hidden="true"
-            className="pointer-events-none fixed top-0 left-0 z-50 h-9 w-9 rounded-full border border-[#4A96F5]/65 bg-white/35 shadow-[0_0_18px_rgba(126,192,255,0.45)] backdrop-blur-[1px] transition-opacity duration-200 opacity-0"
+            className="pointer-events-none fixed top-0 left-0 z-50 h-9 w-9 rounded-full border border-[#D4AF37]/65 bg-white/30 shadow-[0_0_18px_rgba(229,195,88,0.4)] backdrop-blur-[1px] transition-opacity duration-200 opacity-0"
           />
           <div
             ref={cursorCoreRef}

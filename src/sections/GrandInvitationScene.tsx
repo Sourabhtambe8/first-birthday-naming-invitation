@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { Calendar, Clock, FileImage, MailOpen, MapPin } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageProvider';
 import {
@@ -7,6 +8,7 @@ import {
   WhiteBlueFloralCluster,
 } from '../components/BotanicalOrnament';
 import { MagneticButton } from '../components/MagneticButton';
+import { TiltCard } from '../components/TiltCard';
 
 interface GrandInvitationSceneProps {
   onOpenOriginal: () => void;
@@ -43,7 +45,14 @@ export const GrandInvitationScene: React.FC<GrandInvitationSceneProps> = ({
         <GoldenLotusDivider className="mt-4" />
 
         {/* Direct Invitation Card (No Envelope / Pocket Animation) */}
-        <div className="relative mx-auto mt-12 max-w-2xl">
+        <motion.div
+          initial={{ opacity: 0, y: 26, scale: 0.96 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          className="relative mx-auto mt-12 max-w-2xl"
+        >
+          <TiltCard maxTilt={3} className="rounded-[30px]">
           <div className="royal-double-frame relative mx-auto overflow-hidden rounded-[30px] bg-gradient-to-b from-[#FFFFFF] via-[#F7FAFF] to-[#EEF5FF] p-6 sm:p-11 shadow-[0_32px_80px_-14px_rgba(8,35,86,0.3)]">
             <GoldCornerFiligree className="pointer-events-none absolute top-2 left-2 h-16 w-16 sm:h-20 sm:w-20" />
             <GoldCornerFiligree className="pointer-events-none absolute top-2 right-2 h-16 w-16 sm:h-20 sm:w-20 scale-x-[-1]" />
@@ -128,7 +137,7 @@ export const GrandInvitationScene: React.FC<GrandInvitationSceneProps> = ({
                 <MagneticButton
                   onClick={onOpenOriginal}
                   ariaLabel={t.invitation.viewOriginalBtn}
-                  className="rounded-full border-2 border-[#E5C358] bg-royal-ribbon px-7 py-3 text-sm sm:text-base font-semibold text-white ring-2 ring-[#7EC0FF]/55 shadow-[0_14px_32px_-8px_rgba(15,64,148,0.45)] hover:shadow-[0_18px_38px_-8px_rgba(212,175,55,0.45)]"
+                  className="cta-gold-sheen relative overflow-hidden rounded-full border-2 border-[#E5C358] bg-royal-ribbon px-7 py-3 text-sm sm:text-base font-semibold text-white ring-2 ring-[#7EC0FF]/55 shadow-[0_14px_32px_-8px_rgba(15,64,148,0.45)] hover:shadow-[0_18px_38px_-8px_rgba(212,175,55,0.48)]"
                 >
                   <FileImage className="h-4 w-4 text-[#F5E3A3]" />
                   <span className="font-mr-serif tracking-wide">{t.invitation.viewOriginalBtn}</span>
@@ -136,7 +145,8 @@ export const GrandInvitationScene: React.FC<GrandInvitationSceneProps> = ({
               </div>
             </div>
           </div>
-        </div>
+          </TiltCard>
+        </motion.div>
       </div>
     </section>
   );

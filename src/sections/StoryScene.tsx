@@ -8,6 +8,7 @@ import {
   SoftCloudLayer,
   WhiteBlueFloralCluster,
 } from '../components/BotanicalOrnament';
+import { TiltCard } from '../components/TiltCard';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -65,6 +66,21 @@ export const StoryScene: React.FC = () => {
           scrub: true,
         },
       });
+
+      gsap.fromTo(
+        '.story-scroll-zoom',
+        { scale: 1.07 },
+        {
+          scale: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.story-photos-grid',
+            start: 'top 90%',
+            end: 'bottom 30%',
+            scrub: true,
+          },
+        }
+      );
     }, sectionRef);
 
     return () => ctx.revert();
@@ -97,47 +113,51 @@ export const StoryScene: React.FC = () => {
           <div className="story-photos-grid relative lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
             {/* Primary Organic Frame: 10-month cake celebration */}
             <div className="relative">
-              <div className="story-mask-photo royal-double-frame overflow-hidden rounded-[28px] bg-white p-2 shadow-[0_24px_55px_-14px_rgba(8,35,86,0.22)]">
-                <div className="aspect-[3/4] w-full overflow-hidden rounded-[20px]">
-                  <img
-                    src={INVITATION_DATA.assets.babyCake10m}
-                    alt={t.story.photo1Alt}
-                    loading="lazy"
-                    className="h-full w-full object-cover object-[50%_26%] transition-transform duration-700 hover:scale-[1.03]"
-                  />
+              <TiltCard maxTilt={5} className="rounded-[28px]">
+                <div className="story-mask-photo royal-double-frame overflow-hidden rounded-[28px] bg-white p-2 shadow-[0_24px_55px_-14px_rgba(8,35,86,0.22)]">
+                  <div className="aspect-[3/4] w-full overflow-hidden rounded-[20px]">
+                    <img
+                      src={INVITATION_DATA.assets.babyCake10m}
+                      alt={t.story.photo1Alt}
+                      loading="lazy"
+                      className="story-scroll-zoom h-full w-full object-cover object-[50%_26%] transition-transform duration-700 hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="px-3 pt-3 pb-2 text-center">
+                    <p className="font-mr-serif text-sm font-semibold text-[#0F3D8A]">
+                      {t.story.photo1Title}
+                    </p>
+                    <p className="font-en-editorial italic text-xs text-[#2568CC]">
+                      {t.story.photo1Subtitle}
+                    </p>
+                  </div>
                 </div>
-                <div className="px-3 pt-3 pb-2 text-center">
-                  <p className="font-mr-serif text-sm font-semibold text-[#0F3D8A]">
-                    {t.story.photo1Title}
-                  </p>
-                  <p className="font-en-editorial italic text-xs text-[#2568CC]">
-                    {t.story.photo1Subtitle}
-                  </p>
-                </div>
-              </div>
+              </TiltCard>
               <WhiteBlueFloralCluster className="pointer-events-none absolute -bottom-7 -left-6 w-24 sm:w-28" />
             </div>
 
             {/* Secondary Offset Parallax Frame: Crawling photo */}
             <div className="story-parallax-slow relative sm:mt-14">
-              <div className="story-mask-photo royal-double-frame overflow-hidden rounded-t-[140px] rounded-b-[28px] bg-white p-2 shadow-[0_24px_55px_-14px_rgba(8,35,86,0.22)]">
-                <div className="aspect-[3/4] w-full overflow-hidden rounded-t-[132px] rounded-b-[20px]">
-                  <img
-                    src={INVITATION_DATA.assets.babyCrawling}
-                    alt={t.story.photo2Alt}
-                    loading="lazy"
-                    className="h-full w-full object-cover object-[52%_36%] scale-[1.08] transition-transform duration-700 hover:scale-[1.11]"
-                  />
+              <TiltCard maxTilt={5} className="rounded-t-[140px] rounded-b-[28px]">
+                <div className="story-mask-photo royal-double-frame overflow-hidden rounded-t-[140px] rounded-b-[28px] bg-white p-2 shadow-[0_24px_55px_-14px_rgba(8,35,86,0.22)]">
+                  <div className="aspect-[3/4] w-full overflow-hidden rounded-t-[132px] rounded-b-[20px]">
+                    <img
+                      src={INVITATION_DATA.assets.babyCrawling}
+                      alt={t.story.photo2Alt}
+                      loading="lazy"
+                      className="story-scroll-zoom h-full w-full object-cover object-[52%_36%] scale-[1.08] transition-transform duration-700 hover:scale-[1.11]"
+                    />
+                  </div>
+                  <div className="px-3 pt-3 pb-2 text-center">
+                    <p className="font-mr-serif text-sm font-semibold text-[#0F3D8A]">
+                      {t.story.photo2Title}
+                    </p>
+                    <p className="font-en-editorial italic text-xs text-[#2568CC]">
+                      {t.story.photo2Subtitle}
+                    </p>
+                  </div>
                 </div>
-                <div className="px-3 pt-3 pb-2 text-center">
-                  <p className="font-mr-serif text-sm font-semibold text-[#0F3D8A]">
-                    {t.story.photo2Title}
-                  </p>
-                  <p className="font-en-editorial italic text-xs text-[#2568CC]">
-                    {t.story.photo2Subtitle}
-                  </p>
-                </div>
-              </div>
+              </TiltCard>
               <WhiteBlueFloralCluster flip className="pointer-events-none absolute -top-6 -right-6 w-24 sm:w-28" />
             </div>
           </div>

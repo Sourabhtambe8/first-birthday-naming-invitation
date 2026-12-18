@@ -121,6 +121,7 @@ export const GoldCornerFiligree: React.FC<{ className?: string; light?: boolean 
       stroke={light ? 'rgba(245,227,163,0.85)' : 'url(#cornerGoldBlue)'}
       strokeWidth="2"
       strokeLinecap="round"
+      className="hero-filigree-solid"
     />
     <path
       d="M18 92V40C18 27.85 27.85 18 40 18H92"

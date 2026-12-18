@@ -9,6 +9,7 @@ import {
   WhiteBlueFloralCluster,
 } from '../components/BotanicalOrnament';
 import { MagneticButton } from '../components/MagneticButton';
+import { TiltCard } from '../components/TiltCard';
 
 export const ClosingScene: React.FC = () => {
   const [confirmed, setConfirmed] = useState(false);
@@ -34,26 +35,28 @@ export const ClosingScene: React.FC = () => {
       <div className="relative z-10 mx-auto max-w-3xl">
         {/* Baby Sunset Portrait */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.92 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0, scale: 0.92, clipPath: 'circle(15% at 50% 45%)' }}
+          whileInView={{ opacity: 1, scale: 1, clipPath: 'circle(80% at 50% 50%)' }}
           viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.9 }}
+          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           className="relative mx-auto max-w-xs sm:max-w-sm"
         >
           <div
             aria-hidden="true"
-            className="absolute -inset-6 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.92)_0%,rgba(220,235,255,0.72)_48%,transparent_75%)] blur-lg animate-pulse-glow"
+            className="absolute -inset-6 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.92)_0%,rgba(245,227,163,0.34)_38%,rgba(220,235,255,0.72)_60%,transparent_76%)] blur-lg animate-pulse-glow"
           />
-          <div className="royal-double-frame relative overflow-hidden rounded-t-[170px] rounded-b-[32px] bg-white p-2 shadow-[0_28px_65px_-16px_rgba(8,35,86,0.28)]">
-            <div className="aspect-[3/4] w-full overflow-hidden rounded-t-[162px] rounded-b-[24px]">
-              <img
-                src={INVITATION_DATA.assets.babyBeachSunset}
-                alt={t.closing.portraitAlt}
-                loading="lazy"
-                className="h-full w-full object-cover object-[56%_28%]"
-              />
+          <TiltCard maxTilt={5} className="rounded-t-[170px] rounded-b-[32px]">
+            <div className="royal-double-frame relative overflow-hidden rounded-t-[170px] rounded-b-[32px] bg-white p-2 shadow-[0_28px_65px_-16px_rgba(8,35,86,0.28)]">
+              <div className="aspect-[3/4] w-full overflow-hidden rounded-t-[162px] rounded-b-[24px]">
+                <img
+                  src={INVITATION_DATA.assets.babyBeachSunset}
+                  alt={t.closing.portraitAlt}
+                  loading="lazy"
+                  className="h-full w-full object-cover object-[56%_28%]"
+                />
+              </div>
             </div>
-          </div>
+          </TiltCard>
           <WhiteBlueFloralCluster className="pointer-events-none absolute -bottom-6 -left-7 w-24 sm:w-28" />
           <WhiteBlueFloralCluster flip className="pointer-events-none absolute -bottom-6 -right-7 w-24 sm:w-28" />
         </motion.div>
@@ -84,7 +87,7 @@ export const ClosingScene: React.FC = () => {
             <MagneticButton
               onClick={() => setConfirmed(true)}
               ariaLabel={confirmed ? t.closing.ctaConfirmed : t.closing.ctaDefault}
-              className="rounded-full border-2 border-[#E5C358] bg-royal-ribbon px-8 py-3.5 text-base sm:text-lg font-semibold text-white ring-2 ring-[#7EC0FF]/50 shadow-[0_18px_40px_-8px_rgba(8,35,86,0.48)] hover:shadow-[0_22px_45px_-8px_rgba(212,175,55,0.48)]"
+              className="cta-gold-sheen relative overflow-hidden rounded-full border-2 border-[#E5C358] bg-royal-ribbon px-8 py-3.5 text-base sm:text-lg font-semibold text-white ring-2 ring-[#7EC0FF]/50 shadow-[0_18px_40px_-8px_rgba(8,35,86,0.48)] hover:shadow-[0_22px_45px_-8px_rgba(212,175,55,0.48)]"
             >
               {confirmed ? (
                 <>

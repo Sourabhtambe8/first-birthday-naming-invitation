@@ -6,6 +6,7 @@ import { useLanguage } from '../i18n/LanguageProvider';
 import { GoldenLotusDivider } from '../components/BotanicalOrnament';
 import { LuxuryWatch } from '../components/LuxuryWatch';
 import { MagneticButton } from '../components/MagneticButton';
+import { TiltCard } from '../components/TiltCard';
 
 interface TimeLeft {
   days: number;
@@ -136,12 +137,13 @@ export const EventDetailsScene: React.FC = () => {
         {/* Three Illustrated Detail Cards: Animated Calendar, Luxury Watch, Venue Location */}
         <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-3">
           {/* Card 1: Animated Calendar */}
+          <TiltCard maxTilt={4} className="rounded-3xl">
           <motion.div
-            initial={{ opacity: 0, y: 26 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 26, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.7 }}
-            className="royal-double-frame flex flex-col justify-between rounded-3xl bg-white p-6 sm:p-7"
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="royal-double-frame flex h-full flex-col justify-between rounded-3xl bg-white p-6 sm:p-7"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
@@ -191,14 +193,16 @@ export const EventDetailsScene: React.FC = () => {
               </p>
             </div>
           </motion.div>
+          </TiltCard>
 
           {/* Card 2: Realistic Luxury Watch */}
+          <TiltCard maxTilt={4} className="rounded-3xl">
           <motion.div
-            initial={{ opacity: 0, y: 26 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 26, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.7, delay: 0.12 }}
-            className="royal-double-frame flex flex-col justify-between rounded-3xl bg-white p-6 sm:p-7 text-center"
+            transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="royal-double-frame flex h-full flex-col justify-between rounded-3xl bg-white p-6 sm:p-7 text-center"
           >
             <div>
               <span className="font-en-display text-xs uppercase tracking-[0.18em] text-[#0F3D8A]">
@@ -221,14 +225,16 @@ export const EventDetailsScene: React.FC = () => {
               </p>
             </div>
           </motion.div>
+          </TiltCard>
 
           {/* Card 3: Venue & Map / Calendar Buttons */}
+          <TiltCard maxTilt={4} className="rounded-3xl">
           <motion.div
-            initial={{ opacity: 0, y: 26 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 26, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.7, delay: 0.24 }}
-            className="royal-double-frame flex flex-col justify-between rounded-3xl bg-white p-6 sm:p-7 text-center"
+            transition={{ duration: 0.7, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="royal-double-frame flex h-full flex-col justify-between rounded-3xl bg-white p-6 sm:p-7 text-center"
           >
             <div>
               <span className="font-en-display text-xs uppercase tracking-[0.18em] text-[#0F3D8A]">
@@ -281,6 +287,7 @@ export const EventDetailsScene: React.FC = () => {
               </div>
             </div>
           </motion.div>
+          </TiltCard>
         </div>
       </div>
     </section>

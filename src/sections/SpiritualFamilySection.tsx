@@ -1,5 +1,7 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { MessageCircle, Phone } from 'lucide-react';
 import { INVITATION_DATA } from '../data/invitationData';
 import { useLanguage } from '../i18n/LanguageProvider';
@@ -9,12 +11,41 @@ import {
   WhiteBlueFloralCluster,
 } from '../components/BotanicalOrnament';
 
+gsap.registerPlugin(ScrollTrigger);
+
 export const SpiritualFamilySection: React.FC = () => {
   const { t } = useLanguage();
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !sectionRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '.stupa-parallax-banner',
+        { y: 18, scale: 1.04 },
+        {
+          y: -6,
+          scale: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.stupa-parallax-banner',
+            start: 'top 95%',
+            end: 'bottom 45%',
+            scrub: true,
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
     <section
       id="family"
+      ref={sectionRef}
       className="relative overflow-hidden bg-gradient-to-b from-[#FFFFFF] via-[#EBF5FF] to-[#D6EAFF] py-20 sm:py-28 px-4 sm:px-6 lg:px-10 text-[#0F4094]"
     >
       <div className="mx-auto max-w-5xl">
@@ -97,7 +128,7 @@ export const SpiritualFamilySection: React.FC = () => {
                 src={INVITATION_DATA.assets.stupa}
                 alt={t.family.stupaAlt}
                 loading="lazy"
-                className="block w-full h-auto"
+                className="stupa-parallax-banner block w-full h-auto will-change-transform"
               />
             </div>
           </div>
