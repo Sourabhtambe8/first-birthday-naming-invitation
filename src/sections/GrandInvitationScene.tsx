@@ -98,7 +98,7 @@ export const GrandInvitationScene: React.FC = () => {
                   }
                 }}
                 aria-label={t.invitation.envelopeAria}
-                className="group relative mx-auto h-72 sm:h-80 w-full max-w-lg cursor-pointer select-none rounded-3xl border-2 border-[#E5C358] bg-gradient-to-br from-[#5BA8FF] via-[#2878E8] to-[#1554B8] p-6 ring-2 ring-white/75 shadow-[0_28px_60px_-15px_rgba(22,85,188,0.38)] transition"
+                className="paper-envelope-texture group relative mx-auto h-72 sm:h-80 w-full max-w-lg cursor-pointer select-none overflow-hidden rounded-3xl border-2 border-[#E5C358] bg-gradient-to-br from-[#5BA8FF] via-[#2878E8] to-[#1554B8] p-6 ring-2 ring-white/75 shadow-[0_28px_60px_-15px_rgba(22,85,188,0.38)] transition"
               >
                 {/* Envelope Inner Border */}
                 <div className="pointer-events-none absolute inset-3 rounded-2xl border border-[#F5E3A3]/55" />

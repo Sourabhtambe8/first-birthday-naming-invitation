@@ -143,7 +143,7 @@ export const StoryScene: React.FC = () => {
           </div>
 
           {/* Right: Poetic Line-by-Line Storytelling */}
-          <div className="story-lines-wrap lg:col-span-5 flex flex-col justify-center space-y-5 rounded-3xl border border-[#0F3D8A]/18 bg-white/95 p-7 sm:p-10 shadow-[0_24px_55px_-15px_rgba(8,35,86,0.16)] backdrop-blur-md">
+          <div className="paper-card-surface story-lines-wrap relative lg:col-span-5 flex flex-col justify-center space-y-5 overflow-hidden rounded-3xl border border-[#D4AF37]/45 bg-white/95 p-7 sm:p-10 shadow-[0_24px_55px_-15px_rgba(8,35,86,0.16)] backdrop-blur-md">
             <div
               className={`text-2xl sm:text-4xl text-[#1752B5] ${
                 language === 'en' ? 'font-en-script' : 'font-mr-serif font-bold'

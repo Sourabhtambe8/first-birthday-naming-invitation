@@ -24,7 +24,7 @@ export const SpiritualFamilySection: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.85 }}
-          className="relative overflow-hidden rounded-[32px] bg-gradient-to-b from-[#FFFFFF] to-[#F4FAFF] p-7 sm:p-12 text-center shadow-[0_26px_60px_-18px_rgba(22,85,188,0.18)]"
+          className="paper-card-surface relative overflow-hidden rounded-[32px] bg-gradient-to-b from-[#FFFFFF] to-[#F4FAFF] p-7 sm:p-12 text-center shadow-[0_26px_60px_-18px_rgba(22,85,188,0.18)]"
         >
           <div
             aria-hidden="true"

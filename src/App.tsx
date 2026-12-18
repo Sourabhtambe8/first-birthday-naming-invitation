@@ -93,6 +93,7 @@ export function App() {
       )}
 
       <AtmosphereCanvas />
+      <div aria-hidden="true" className="paper-grain-global pointer-events-none fixed inset-0 z-25" />
 
       <FloatingHeader
         isPlaying={isMusicPlaying}

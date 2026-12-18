@@ -70,14 +70,75 @@
   background: linear-gradient(135deg, #fffdf5 0%, #f5e3a3 48%, #d4af37 100%);
 }
 
-/* Airy Baby Blue, Pure White & Golden luxury double frame */
+/* Airy Baby Blue, Pure White & Golden luxury double frame with cotton cardstock texture */
 .royal-double-frame {
   position: relative;
   border: 1.5px solid rgba(212, 175, 55, 0.58);
   box-shadow:
     0 22px 55px -15px rgba(22, 85, 188, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
     inset 0 0 0 4px rgba(255, 255, 255, 0.96),
     inset 0 0 0 5.5px rgba(212, 175, 55, 0.38);
+}
+
+.royal-double-frame::after,
+.paper-card-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.38;
+  mix-blend-mode: multiply;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.72 0 0 0 0 0.78 0 0 0 0 0.86 0 0 0 0.28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(
+      0deg,
+      rgba(15, 64, 148, 0.014) 0px,
+      rgba(15, 64, 148, 0.014) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(212, 175, 55, 0.012) 0px,
+      rgba(212, 175, 55, 0.012) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  background-size: 220px 220px, 100% 3px, 4px 100%;
+}
+
+/* Global subtle fine cotton-paper atmospheric grain */
+.paper-grain-global {
+  opacity: 0.42;
+  mix-blend-mode: multiply;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.58 0 0 0 0 0.68 0 0 0 0 0.82 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(
+      135deg,
+      rgba(15, 64, 148, 0.012) 0px,
+      rgba(15, 64, 148, 0.012) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+  background-size: 240px 240px, 8px 8px;
+}
+
+/* Heavyweight royal-blue linen envelope paper texture */
+.paper-envelope-texture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.28;
+  mix-blend-mode: soft-light;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='e'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23e)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
 }
 
 @keyframes cloudDriftSlow {
