@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { MotionConfig } from 'framer-motion';
 import { AtmosphereCanvas } from './components/AtmosphereCanvas';
 import { FloatingHeader } from './components/FloatingHeader';
+import { InvitationLightboxModal } from './components/InvitationLightboxModal';
 import { HeroScene } from './sections/HeroScene';
 import { StoryScene } from './sections/StoryScene';
 import { PrincessShowcaseScene } from './sections/PrincessShowcaseScene';
@@ -20,6 +21,7 @@ gsap.registerPlugin(ScrollTrigger);
 export function App() {
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
   const [showCurtain, setShowCurtain] = useState(true);
+  const [isInvitationViewerOpen, setIsInvitationViewerOpen] = useState(false);
   const lenisRef = useRef<Lenis | null>(null);
   const { t, isSwitching } = useLanguage();
 
@@ -55,6 +57,15 @@ export function App() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!lenisRef.current) return;
+    if (isInvitationViewerOpen) {
+      lenisRef.current.stop();
+    } else {
+      lenisRef.current.start();
+    }
+  }, [isInvitationViewerOpen]);
+
   const handleToggleMusic = () => {
     const playing = ambientPlayer.toggle();
     setIsMusicPlaying(playing);
@@ -68,10 +79,6 @@ export function App() {
     } else {
       target.scrollIntoView({ behavior: 'smooth' });
     }
-  };
-
-  const handleEnterStory = () => {
-    handleNavigate('story');
   };
 
   return (
@@ -107,16 +114,21 @@ export function App() {
         }`}
       >
         <main>
-          <HeroScene onEnterStory={handleEnterStory} />
+          <HeroScene onEnterStory={() => setIsInvitationViewerOpen(true)} />
           <StoryScene />
           <PrincessShowcaseScene />
-          <GrandInvitationScene />
+          <GrandInvitationScene onOpenOriginal={() => setIsInvitationViewerOpen(true)} />
           <EventDetailsScene />
           <SpiritualFamilySection />
         </main>
 
         <ClosingScene />
       </div>
+
+      <InvitationLightboxModal
+        isOpen={isInvitationViewerOpen}
+        onClose={() => setIsInvitationViewerOpen(false)}
+      />
     </MotionConfig>
   );
 }
