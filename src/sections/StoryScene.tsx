@@ -141,12 +141,12 @@ export const StoryScene: React.FC = () => {
               <TiltCard maxTilt={5} className="rounded-t-[140px] rounded-b-[28px]">
                 <div className="story-mask-photo royal-double-frame overflow-hidden rounded-t-[140px] rounded-b-[28px] bg-white p-2 shadow-[0_24px_55px_-14px_rgba(8,35,86,0.22)]">
                   <div className="aspect-[3/4] w-full overflow-hidden rounded-t-[132px] rounded-b-[20px]">
-                    <img
-                      src={INVITATION_DATA.assets.babyCrawling}
-                      alt={t.story.photo2Alt}
-                      loading="lazy"
-                      className="story-scroll-zoom h-full w-full object-cover object-[52%_36%] scale-[1.08] transition-transform duration-700 hover:scale-[1.11]"
-                    />
+                  <img
+                    src={INVITATION_DATA.assets.babyCrawling}
+                    alt={t.story.photo2Alt}
+                    loading="lazy"
+                    className="story-scroll-zoom h-full w-full object-cover object-[50%_46%] transition-transform duration-700 hover:scale-[1.04]"
+                  />
                   </div>
                   <div className="px-3 pt-3 pb-2 text-center">
                     <p className="font-mr-serif text-sm font-semibold text-[#0F3D8A]">
