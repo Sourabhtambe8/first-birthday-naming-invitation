@@ -107,46 +107,20 @@ export const StoryScene: React.FC = () => {
           <GoldenLotusDivider className="mt-4" />
         </div>
 
-        {/* Poetic Line-by-Line Reveal + Organic Framed Photos */}
+        {/* Poetic Line-by-Line Reveal + Organic Framed Photo */}
         <div className="mt-14 grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          {/* Left: Photos Collage */}
-          <div className="story-photos-grid relative lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
-            {/* Primary Organic Frame: 10-month cake celebration */}
-            <div className="relative">
-              <TiltCard maxTilt={5} className="rounded-[28px]">
-                <div className="story-mask-photo royal-double-frame overflow-hidden rounded-[28px] bg-white p-2 shadow-[0_24px_55px_-14px_rgba(8,35,86,0.22)]">
-                  <div className="aspect-[3/4] w-full overflow-hidden rounded-[20px]">
+          {/* Left: Featured Arched Portrait */}
+          <div className="story-photos-grid relative lg:col-span-6 flex justify-center">
+            <div className="story-parallax-slow relative w-full max-w-sm">
+              <TiltCard maxTilt={5} className="rounded-t-[170px] rounded-b-[28px]">
+                <div className="story-mask-photo royal-double-frame overflow-hidden rounded-t-[170px] rounded-b-[28px] bg-white p-2 shadow-[0_24px_55px_-14px_rgba(8,35,86,0.22)]">
+                  <div className="aspect-[3/4] w-full overflow-hidden rounded-t-[162px] rounded-b-[20px]">
                     <img
-                      src={INVITATION_DATA.assets.babyCake10m}
-                      alt={t.story.photo1Alt}
+                      src={INVITATION_DATA.assets.babyCrawling}
+                      alt={t.story.photo2Alt}
                       loading="lazy"
-                      className="story-scroll-zoom h-full w-full object-cover object-[50%_26%] transition-transform duration-700 hover:scale-[1.03]"
+                      className="story-scroll-zoom h-full w-full object-cover object-[50%_46%] transition-transform duration-700 hover:scale-[1.04]"
                     />
-                  </div>
-                  <div className="px-3 pt-3 pb-2 text-center">
-                    <p className="font-mr-serif text-sm font-semibold text-[#0F3D8A]">
-                      {t.story.photo1Title}
-                    </p>
-                    <p className="font-en-editorial italic text-xs text-[#2568CC]">
-                      {t.story.photo1Subtitle}
-                    </p>
-                  </div>
-                </div>
-              </TiltCard>
-              <WhiteBlueFloralCluster className="pointer-events-none absolute -bottom-7 -left-6 w-24 sm:w-28" />
-            </div>
-
-            {/* Secondary Offset Parallax Frame: Crawling photo */}
-            <div className="story-parallax-slow relative sm:mt-14">
-              <TiltCard maxTilt={5} className="rounded-t-[140px] rounded-b-[28px]">
-                <div className="story-mask-photo royal-double-frame overflow-hidden rounded-t-[140px] rounded-b-[28px] bg-white p-2 shadow-[0_24px_55px_-14px_rgba(8,35,86,0.22)]">
-                  <div className="aspect-[3/4] w-full overflow-hidden rounded-t-[132px] rounded-b-[20px]">
-                  <img
-                    src={INVITATION_DATA.assets.babyCrawling}
-                    alt={t.story.photo2Alt}
-                    loading="lazy"
-                    className="story-scroll-zoom h-full w-full object-cover object-[50%_46%] transition-transform duration-700 hover:scale-[1.04]"
-                  />
                   </div>
                   <div className="px-3 pt-3 pb-2 text-center">
                     <p className="font-mr-serif text-sm font-semibold text-[#0F3D8A]">
@@ -158,12 +132,13 @@ export const StoryScene: React.FC = () => {
                   </div>
                 </div>
               </TiltCard>
+              <WhiteBlueFloralCluster className="pointer-events-none absolute -bottom-7 -left-6 w-24 sm:w-28" />
               <WhiteBlueFloralCluster flip className="pointer-events-none absolute -top-6 -right-6 w-24 sm:w-28" />
             </div>
           </div>
 
           {/* Right: Poetic Line-by-Line Storytelling */}
-          <div className="paper-card-surface story-lines-wrap relative lg:col-span-5 flex flex-col justify-center space-y-5 overflow-hidden rounded-3xl border border-[#D4AF37]/45 bg-white/95 p-7 sm:p-10 shadow-[0_24px_55px_-15px_rgba(8,35,86,0.16)] backdrop-blur-md">
+          <div className="paper-card-surface story-lines-wrap relative lg:col-span-6 flex flex-col justify-center space-y-5 overflow-hidden rounded-3xl border border-[#D4AF37]/45 bg-white/95 p-7 sm:p-10 shadow-[0_24px_55px_-15px_rgba(8,35,86,0.16)] backdrop-blur-md">
             <div
               className={`text-2xl sm:text-4xl text-[#1752B5] ${
                 language === 'en' ? 'font-en-script' : 'font-mr-serif font-bold'
